@@ -27,6 +27,10 @@ assets/
                     _src/covers/) and six screens of the app (see below)
   edawam/         — the eDawam card's cover (built from _src/covers/) and screens
                     of the app, in English and Arabic (see below)
+  powermeter/     — the PowerMeter card's cover and two pictures of its five looks,
+                    in English and Arabic, built from _src/covers/ (the windows
+                    are cut from the program's README pictures, in
+                    _src/covers/powermeter/)
   socialty/       — the Socialty website's first screen, in English and Arabic
   solar-power/    — the Solar Power website's first screen, in English and Arabic
                     (site-en/site-ar.webp; i18n.js swaps them with the language),
@@ -71,7 +75,7 @@ tests/            — Playwright smoke tests (dev only; the site never loads the
   over it. To change the portrait, keep the same framing (head and shoulders,
   the top of the head about a tenth of the way down) with a transparent
   background, and replace both `profile-cutout` files.
-- **Work** — nine projects on a curve of window-like cards, the one in front
+- **Work** — ten projects on a curve of window-like cards, the one in front
   flat and the others turned in on the sides. Drag it or swipe it sideways,
   or use the arrows, the keyboard (← → Home End) or a trackpad. Opening the
   card in front flies the camera into it: the whole card grows past the
@@ -123,9 +127,10 @@ and navigation bars.
 
 ## Project covers
 
-The cards of projects without screenshots of their own, and the covers of
-Nashrati and eDawam, are drawn in HTML in `_src/covers/`, in the site's fonts
-and colors (`covers.css`), and rendered to 1280 × 800 WebP:
+The cards of projects without screenshots of their own, the covers of
+Nashrati, eDawam and PowerMeter, and PowerMeter's two pictures of its looks
+are drawn in HTML in `_src/covers/`, in the site's fonts and colors
+(`covers.css`), and rendered to 1280 × 800 WebP:
 
 ```
 node _src/covers.js                    # every cover

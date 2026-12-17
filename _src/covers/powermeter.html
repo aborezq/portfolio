@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- PowerMeter's cover in the Work carousel (1280 × 800), in English and Arabic.
+     The eDawam cover's frame: the program's car-dial window rises in front of
+     its name, the receipt and colour looks behind it. The windows are the
+     program's own pictures from its README (powermeter/<lang>/, cut out by
+     window), and the icon is the one inside PowerMeter.exe. -->
+<meta name="output" content="assets/powermeter/cover-{lang}.webp" data-langs="en ar">
+<!-- Above the default 0.82, which smooths the film grain away. -->
+<meta name="quality" content="0.92">
+<title>PowerMeter cover</title>
+<link rel="stylesheet" href="covers.css">
+<script src="lang.js"></script>
+<style>
+  /* A warm light behind the dial, the gauge's amber in the site's gold. */
+  body {
+    background:
+      radial-gradient(460px 380px at 50% 50%, rgb(240 165 42 / 0.16), transparent 70%),
+      radial-gradient(820px 560px at 50% 42%, rgb(217 179 106 / 0.12), transparent 70%),
+      radial-gradient(900px 600px at 18% 112%, rgb(217 179 106 / 0.05), transparent 70%),
+      var(--bg);
+  }
+
+  /* One line across the top: the icon and what it is (start), the facts (end). */
+  .top {
+    position: absolute;
+    top: 64px;
+    inset-inline: 96px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .icon { width: 44px; height: 44px; flex: none; border-radius: 10px; box-shadow: 0 8px 20px rgb(0 0 0 / 0.45); }
+  .top .label { font-size: 17px; }
+  html[lang="ar"] .top .label { font-size: 19px; font-weight: 700; }
+
+  /* The name, centred; the dial window covers the foot of its letters. */
+  .word {
+    position: absolute;
+    top: 150px;
+    inset-inline: 0;
+    text-align: center;
+    font-size: 212px;
+    white-space: nowrap;
+    direction: ltr;
+  }
+  .word em { font-size: 1.14em; margin-inline-start: 0.03em; }
+
+  .windows {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 610px, transparent 792px);
+            mask-image: linear-gradient(to bottom, #000 610px, transparent 792px);
+  }
+  /* A Windows 11 window: square picture, rounded corners, a hairline edge. */
+  .window {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.7),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 30px 60px rgb(0 0 0 / 0.5);
+  }
+  .window img { width: 100%; height: auto; }
+  .window.front {
+    left: 50%; top: 318px; z-index: 2;
+    width: 340px;
+    translate: -50% 0;
+    /* a dark halo where it stands in front of the word, as the portrait does */
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.7),
+      0 -6px 44px rgb(0 0 0 / 0.55),
+      0 30px 60px rgb(0 0 0 / 0.5),
+      0 0 110px rgb(240 165 42 / 0.14);
+  }
+  /* The other two stand lower, in the shade, their outer edges under the
+     ends of the word. */
+  .window.side { width: 300px; top: 420px; z-index: 1; filter: brightness(0.6) sepia(0.2) saturate(0.95); }
+  .window.start { inset-inline-start: 196px; }
+  .window.end { inset-inline-end: 196px; }
+  /* The Arabic windows are light: a little more shade keeps them behind. */
+  html[lang="ar"] .window.side { filter: brightness(0.5) sepia(0.25) saturate(0.9); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <img class="icon" src="powermeter/icon.png" alt="">
+      <p class="label" data-lang="en">Windows app · Electricity · 2026</p>
+      <p class="label" data-lang="ar">برنامج ويندوز · كهرباء · 2026</p>
+    </div>
+    <p class="label is-muted" data-lang="en">Under 300 KB · Windows 10 + 11 · Arabic + English</p>
+    <p class="label is-muted" data-lang="ar">أقل من 300 كيلوبايت · ويندوز 10 و11 · عربي وإنجليزي</p>
+  </div>
+
+  <h1 class="display word">POWER<em>meter</em></h1>
+
+  <div class="windows">
+    <div class="window side start">
+      <img data-lang="en" src="powermeter/en/receipt.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/receipt.png" alt="">
+    </div>
+    <div class="window side end">
+      <img data-lang="en" src="powermeter/en/colour.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/colour.png" alt="">
+    </div>
+    <div class="window front">
+      <img data-lang="en" src="powermeter/en/dial.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/dial.png" alt="">
+    </div>
+  </div>
+</body>
+</html>

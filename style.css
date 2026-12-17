@@ -436,6 +436,9 @@ html:not(.js) .js-only { display: none !important; }
   color: var(--accent-strong);
   background: var(--surface); /* fallback for browsers without color-mix() */
   background: color-mix(in srgb, var(--accent-strong) 12%, transparent);
+  /* Each name takes its own direction, so in Arabic "C#" and ".NET" keep
+     their marks where they belong. */
+  unicode-bidi: plaintext;
 }
 
 /* ==========================================================================
@@ -1361,9 +1364,9 @@ html:not(.js) .js-only { display: none !important; }
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  width: calc(100% / var(--n, 9));
+  width: calc(100% / var(--n, 10));
   background: var(--accent-strong);
-  translate: calc(var(--p, 0) * 100% * (var(--n, 9) - 1) * var(--dir)) 0;
+  translate: calc(var(--p, 0) * 100% * (var(--n, 10) - 1) * var(--dir)) 0;
 }
 .works-count,
 .viewer-count {
@@ -1420,7 +1423,7 @@ html:not(.js) .js-only { display: none !important; }
 .work-more-meta { grid-column: 1; font-size: 0.84rem; color: var(--muted); }
 .work-more summary:hover .work-more-title { transform: translateX(calc(0.5rem * var(--dir))); color: var(--accent-strong); }
 .work-more .cert-chevron { grid-column: 2; grid-row: 1 / span 2; }
-.work-list-more { counter-reset: work 9; border-top: 1px solid var(--border); }
+.work-list-more { counter-reset: work 10; border-top: 1px solid var(--border); }
 .work-list-more > .project-card:last-child { border-bottom: 0; }
 
 .project-card {
@@ -1668,7 +1671,8 @@ html:not(.js) .js-only { display: none !important; }
   color: var(--muted);
 }
 .viewer-stage-head span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.viewer-stage-head span:last-child { color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+/* The picture count keeps to one line; a long name gives way and takes the ellipsis. */
+.viewer-stage-head span:last-child { flex: none; white-space: nowrap; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
 .viewer-frame {
   position: relative;
   display: grid;

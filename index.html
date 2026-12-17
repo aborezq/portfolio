@@ -104,7 +104,7 @@
   <!-- ?v= goes up whenever style.css or a script changes (the three scripts at
        the end too): phones keep these files for 10 minutes, and a new page on
        an old stylesheet comes out broken. -->
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 
   <!-- Structured data for a name search. sameAs is the part that matters: it
        ties this page to the GitHub, LinkedIn and Google Developer Groups profiles
@@ -534,9 +534,56 @@
                 </div>
               </li>
 
+              <li class="work" id="work-powermeter" data-accent="#2fb57a">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">03</span><span class="work-kicker" data-i18n="ppm.kicker">Windows app · Live</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/powermeter/cover-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="PowerMeter: the program's Car dial window in front of its name, reading 88 W, medium use, 2.65 ILS an hour, between its Receipt and Colour looks." data-caption="Cover"
+                         data-i18n-attr="src:ppm.cover,alt:ppm.coverAlt,data-caption:work.coverCap">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-powermeter"><span class="work-name">PowerMeter</span></a></h3>
+                  <p class="work-sum" data-i18n="ppm.sum">An electricity meter for a Windows PC: the watts it draws right now, and the cost per day, week, and month.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="ppm.label">Featured · Windows app · Live</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="ppm.d1">Every kilowatt-hour is paid for, on the bill or to a generator owner, yet a computer has no meter to read. Its draw rises and falls with what it's doing, and only some of its parts report their own watts.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="ppm.d2">I'm the product owner and directed the build: I made the key calls, from the five looks to counting energy when it's used rather than when a laptop's battery charges, and I publish each release on my GitHub account.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="ppm.d3">A C# and WPF program with no third-party libraries, not even for its PDF and Excel reports. It reads the processor's energy counters (RAPL) through the Windows Energy Meter Interface, with no kernel driver. NVIDIA and AMD cards are read via their drivers, never while asleep: a reading could wake them. What isn't measured is estimated and labeled, using ENERGY STAR data for known screen models and the <span class="nowrap">80 PLUS</span> badge for a desktop power supply's loss.</dd></div>
+                      <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="ppm.d4"><strong>Released on December 16, 2026</strong>: <strong>five looks</strong>, Arabic and English, 12 currencies, and an installer <strong>under 300&nbsp;KB</strong> for <strong>Windows&nbsp;10 and 11</strong> that needs no admin rights.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>C#</li><li>WPF</li><li>.NET Framework</li><li>Win32 API</li><li>RAPL</li><li>NVML / ADL</li><li>PDF / SpreadsheetML</li><li data-i18n="tag.arEn">Arabic RTL + English</li>
+                    </ul>
+                    <div class="project-links">
+                      <!-- The project page first: it has the install steps. -->
+                      <a class="project-link--primary" href="https://github.com/aborezq/PowerMeter" target="_blank" rel="noopener noreferrer" aria-label="PowerMeter on GitHub: install steps and privacy, in Arabic and English" data-i18n-attr="aria-label:aria.ppmRepo" data-i18n="link.github">GitHub ↗</a>
+                      <a href="https://github.com/aborezq/PowerMeter/releases/latest/download/PowerMeter-Setup.msi" rel="noopener noreferrer" aria-label="Download installer: PowerMeter for Windows" data-i18n-attr="aria-label:aria.ppmMsi" data-i18n="link.msi">Download installer ↓</a>
+                    </div>
+                  </div>
+                  <!-- The program's own windows, cut from its README pictures and set on
+                       the site's ground (see README, "Project covers"). -->
+                  <ul class="work-shots" data-frame="page">
+                    <li><figure>
+                      <img src="assets/powermeter/looks-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                           alt="Three of its five looks, in dark mode: Car dial at 88 W, medium use; Colour, a green panel with 16 W, light use; and Meter, the drums of a home electricity meter counting today's cost, 3.00 ILS." data-i18n-attr="src:ppm.s1,alt:ppm.s1Alt">
+                      <figcaption data-i18n="ppm.c1">Car dial, Colour, Meter</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/powermeter/receipt-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                           alt="Its other two looks: Receipt, which prints the day like a corner-store receipt, one line per part and the 3.00 ILS total in highlighter, and the wide Tiles, with 167 W drawn now in red for heavy use." data-i18n-attr="src:ppm.s2,alt:ppm.s2Alt">
+                      <figcaption data-i18n="ppm.c2">Receipt and Tiles</figcaption>
+                    </figure></li>
+                  </ul>
+                </div>
+              </li>
+
               <li class="work" id="work-socialty" data-accent="#7656f0">
                 <div class="work-card">
-                  <p class="work-top"><span class="work-num">03</span><span class="work-kicker" data-i18n="soc.kicker">AI product · Live</span></p>
+                  <p class="work-top"><span class="work-num">04</span><span class="work-kicker" data-i18n="soc.kicker">AI product · Live</span></p>
                   <div class="work-window">
                     <img class="work-cover" src="assets/socialty/site-en.webp" width="1280" height="800" loading="lazy" decoding="async"
                          alt="The Socialty landing page in dark mode: the headline “Create once. Connect everywhere.” above buttons to start creating or to try the app with a demo account, and an illustrative studio card that turns one draft into LinkedIn, Facebook Page, and Instagram versions." data-caption="The website"
@@ -566,7 +613,7 @@
 
               <li class="work" id="work-solar-power" data-accent="#f2c04e">
                 <div class="work-card">
-                  <p class="work-top"><span class="work-num">04</span><span class="work-kicker" data-i18n="psp.kicker">Team project · In progress</span></p>
+                  <p class="work-top"><span class="work-num">05</span><span class="work-kicker" data-i18n="psp.kicker">Team project · In progress</span></p>
                   <div class="work-window">
                     <img class="work-cover" src="assets/solar-power/site-en.webp" width="1280" height="800" loading="lazy" decoding="async"
                          alt="The Solar Power website: solar panels on a Gaza rooftop at sunset, under the headline “Know your energy before your day begins.” and a button to start free on Telegram." data-caption="The website"
@@ -606,7 +653,7 @@
 
               <li class="work" id="work-moodle-watcher" data-accent="#2f9fe0">
                 <div class="work-card">
-                  <p class="work-top"><span class="work-num">05</span><span class="work-kicker" data-i18n="pmw.kicker">Automation</span></p>
+                  <p class="work-top"><span class="work-num">06</span><span class="work-kicker" data-i18n="pmw.kicker">Automation</span></p>
                   <div class="work-window">
                     <img class="work-cover" src="assets/moodle-watcher/cover.webp" width="1600" height="1000" loading="lazy" decoding="async"
                          alt="Moodle Watcher: new files, assignments, and deadlines from the university Moodle, sent straight to Telegram, for free and with no computer left on. Beside it, the bot's reply to /latest: this week's items in Arabic, each with its course and date." data-caption="Cover"
@@ -634,7 +681,7 @@
 
               <li class="work" id="work-bank-churn" data-accent="#e0715f">
                 <div class="work-card">
-                  <p class="work-top"><span class="work-num">06</span><span class="work-kicker" data-i18n="p1.kicker">Machine learning</span></p>
+                  <p class="work-top"><span class="work-num">07</span><span class="work-kicker" data-i18n="p1.kicker">Machine learning</span></p>
                   <div class="work-window">
                     <img class="work-cover" src="assets/covers/bank-churn.webp" width="1280" height="800" loading="lazy" decoding="async"
                          alt="Bank customer churn, drawn as one hundred customers in a ten-by-ten grid, 80 rings who stayed and 20 gold dots who left, beside the score 0.855 ROC-AUC and the share 20%." data-caption="Cover"
@@ -666,7 +713,7 @@
 
               <li class="work" id="work-gaza-aid" data-accent="#3fa874">
                 <div class="work-card">
-                  <p class="work-top"><span class="work-num">07</span><span class="work-kicker" data-i18n="p2.kicker">Web · Course project</span></p>
+                  <p class="work-top"><span class="work-num">08</span><span class="work-kicker" data-i18n="p2.kicker">Web · Course project</span></p>
                   <div class="work-window">
                     <img class="work-cover" src="assets/gaza-aid/site-en.webp" width="1280" height="800" loading="lazy" decoding="async"
                          alt="The Gaza Aid Portal home page: a blue header with links to Register, Status, Report, and Contact and a button that switches to Arabic, then the headline “Gaza Aid Registration Portal” over a line about registering once for aid from various NGOs and checking your status, four tiles (Fast, Safe, For All, Bilingual), and the start of a “How It Works” list." data-caption="The website"
@@ -710,7 +757,7 @@
 
               <li class="work" id="work-pattern-recognition" data-accent="#d9b36a">
                 <div class="work-card">
-                  <p class="work-top"><span class="work-num">08</span><span class="work-kicker" data-i18n="p3.kicker">Research</span></p>
+                  <p class="work-top"><span class="work-num">09</span><span class="work-kicker" data-i18n="p3.kicker">Research</span></p>
                   <div class="work-window">
                     <img class="work-cover" src="assets/covers/pattern-recognition.webp" width="1280" height="800" loading="lazy" decoding="async"
                          alt="Pattern recognition research, drawn as the Lab's chart split by a gold line: the same customers in raw units, where the k-NN map falls into horizontal bands, and standardized, where the boundary follows age." data-caption="Cover"
@@ -743,7 +790,7 @@
 
               <li class="work" id="work-ml-survey" data-accent="#3aa69b">
                 <div class="work-card">
-                  <p class="work-top"><span class="work-num">09</span><span class="work-kicker" data-i18n="p4.kicker">Survey paper</span></p>
+                  <p class="work-top"><span class="work-num">10</span><span class="work-kicker" data-i18n="p4.kicker">Survey paper</span></p>
                   <div class="work-window">
                     <img class="work-cover" src="assets/covers/ml-survey.webp" width="1280" height="800" loading="lazy" decoding="async"
                          alt="The machine learning survey, drawn as a gold ML monogram beside a fanned stack of pages, the top one carrying a small neural-network figure." data-caption="Cover"
@@ -790,7 +837,7 @@
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
             </div>
-            <p class="works-count" aria-hidden="true"><span class="works-now" id="works-now">01</span><span class="works-of">/</span><span id="works-total">09</span></p>
+            <p class="works-count" aria-hidden="true"><span class="works-now" id="works-now">01</span><span class="works-of">/</span><span id="works-total">10</span></p>
             <p class="sr-only" id="works-status" aria-live="polite"></p>
           </div>
         </div>
@@ -1466,7 +1513,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         <span data-i18n="viewer.close">Close</span>
       </button>
-      <p class="viewer-count" aria-hidden="true"><span class="works-now" id="viewer-now">01</span><span class="works-of">/</span><span id="viewer-total">09</span></p>
+      <p class="viewer-count" aria-hidden="true"><span class="works-now" id="viewer-now">01</span><span class="works-of">/</span><span id="viewer-total">10</span></p>
       <p class="sr-only" id="viewer-status" aria-live="polite"></p>
       <div class="viewer-nav">
         <button class="round-btn" id="viewer-prev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:work.prev">
@@ -1494,8 +1541,8 @@
     </div>
   </dialog>
 
-  <script src="i18n.js?v=5" defer></script>
-  <script src="script.js?v=5" defer></script>
-  <script src="lab.js?v=5" defer></script>
+  <script src="i18n.js?v=6" defer></script>
+  <script src="script.js?v=6" defer></script>
+  <script src="lab.js?v=6" defer></script>
 </body>
 </html>

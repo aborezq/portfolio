@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- PowerMeter's gallery, second picture (1280 × 800): its other two looks,
+     the receipt and the wide tiles, as the program draws them
+     (powermeter/<lang>/, from its README). -->
+<meta name="output" content="assets/powermeter/receipt-{lang}.webp" data-langs="en ar">
+<meta name="quality" content="0.9">
+<title>PowerMeter receipt and tiles</title>
+<link rel="stylesheet" href="covers.css">
+<script src="lang.js"></script>
+<style>
+  body {
+    background:
+      radial-gradient(560px 420px at 50% 52%, rgb(240 165 42 / 0.1), transparent 70%),
+      radial-gradient(900px 620px at 50% 46%, rgb(217 179 106 / 0.1), transparent 70%),
+      var(--bg);
+  }
+  /* The tall receipt and the wide tiles, centred on the same line. */
+  .row {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 64px;
+  }
+  .window {
+    flex: none;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.7),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 30px 60px rgb(0 0 0 / 0.5);
+  }
+  .window.receipt { width: 339px; }
+  .window.tiles { width: 662px; }
+  .window img { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="window receipt">
+      <img data-lang="en" src="powermeter/en/receipt.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/receipt.png" alt="">
+    </div>
+    <div class="window tiles">
+      <img data-lang="en" src="powermeter/en/tiles.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/tiles.png" alt="">
+    </div>
+  </div>
+</body>
+</html>

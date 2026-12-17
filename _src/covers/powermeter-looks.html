@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- PowerMeter's gallery, first picture after the cover (1280 × 800): three of
+     its five looks side by side, the car dial, colour and meter, as the
+     program draws them (powermeter/<lang>/, from its README). -->
+<meta name="output" content="assets/powermeter/looks-{lang}.webp" data-langs="en ar">
+<meta name="quality" content="0.9">
+<title>PowerMeter looks</title>
+<link rel="stylesheet" href="covers.css">
+<script src="lang.js"></script>
+<style>
+  body {
+    background:
+      radial-gradient(560px 420px at 50% 52%, rgb(240 165 42 / 0.1), transparent 70%),
+      radial-gradient(900px 620px at 50% 46%, rgb(217 179 106 / 0.1), transparent 70%),
+      var(--bg);
+  }
+  /* Three windows, tops in a line, the row centred. */
+  .row {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    padding-top: 54px;
+  }
+  .window {
+    flex: none;
+    width: 324px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.7),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 30px 60px rgb(0 0 0 / 0.5);
+  }
+  .window img { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="window">
+      <img data-lang="en" src="powermeter/en/dial.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/dial.png" alt="">
+    </div>
+    <div class="window">
+      <img data-lang="en" src="powermeter/en/colour.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/colour.png" alt="">
+    </div>
+    <div class="window">
+      <img data-lang="en" src="powermeter/en/meter.png" alt="">
+      <img data-lang="ar" src="powermeter/ar/meter.png" alt="">
+    </div>
+  </div>
+</body>
+</html>
