@@ -14,7 +14,8 @@ self-hosted).
 index.html        — semantic, accessible markup
 style.css         — design tokens, layout, motion, light/dark themes
 script.js         — language and theme, opening sequence, scroll & pointer
-                    effects, filters, certificate viewer, contact form
+                    effects, the Work carousel and project viewer, certificate
+                    viewer, contact form
 i18n.js           — the Arabic for every string on the page (see Languages)
 lab.js            — the Lab: a k-nearest-neighbors classifier on a canvas
 assets/
@@ -22,10 +23,17 @@ assets/
   profile.jpg     — the original photo: fallback for old browsers, search preview
   og-card.jpg     — the picture a shared link shows (built from _src/)
   Mohammed_Awad_CV.pdf — the CV behind "Download CV" (built from _src/)
-  nashrati/       — six screens of the Nashrati app (see below)
+  nashrati/       — the Nashrati card's cover (cover-en/cover-ar.webp, built from
+                    _src/covers/) and six screens of the app (see below)
+  edawam/         — the eDawam card's cover (built from _src/covers/) and screens
+                    of the app, in English and Arabic (see below)
   socialty/       — the Socialty website's first screen, in English and Arabic
   solar-power/    — the Solar Power website's first screen, in English and Arabic
                     (site-en/site-ar.webp; i18n.js swaps them with the language)
+  gaza-aid/       — the Gaza Aid Portal's pages, in English and Arabic
+  covers/         — covers for the projects with nothing to photograph (Moodle
+                    Watcher, churn, pattern recognition, the survey), built
+                    from _src/covers/
   certs/          — one image per certificate, for the viewer and the hover preview
   fonts/          — Anton, Inter, Instrument Serif; for Arabic, Tajawal, Noto Kufi
                     Arabic and Aref Ruqaa; LICENSE.txt
@@ -38,7 +46,8 @@ favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png
 site.webmanifest  — names the site and points Android home screens at icon-192/512
 robots.txt, sitemap.xml, CNAME
 _src/             — sources of the CV and the link preview (build.js), the icons
-                    (icons.js) and the GitHub profile pictures (not published: see below)
+                    (icons.js), the project covers (covers.js) and the GitHub
+                    profile pictures (not published: see below)
 tests/            — Playwright smoke tests (dev only; the site never loads them)
 ```
 
@@ -60,8 +69,16 @@ tests/            — Playwright smoke tests (dev only; the site never loads the
   over it. To change the portrait, keep the same framing (head and shoulders,
   the top of the head about a tenth of the way down) with a transparent
   background, and replace both `profile-cutout` files.
-- **Work** — Nashrati as the lead case study, then the other projects as a
-  numbered list with category filters.
+- **Work** — nine projects on a curve of window-like cards, the one in front
+  flat and the others turned in on the sides. Drag it or swipe it sideways,
+  or use the arrows, the keyboard (← → Home End) or a trackpad. Opening the
+  card in front floods the screen with that project's color from the card and
+  flies its picture into a full-screen viewer: a gallery of the project's
+  pictures beside its case study, with the next and previous projects a click
+  or a key away. Each project has its own address (`#work-edawam`), so it can
+  be linked to, and Back closes the viewer. Without JavaScript the same cards
+  are a plain list with their case studies under them. Earlier coursework
+  follows, folded.
 - **Lab** — the question behind the pattern-recognition research, made
   playable: the same customers, classified by k-NN in raw units or with
   standardized features, with live leave-one-out accuracy for both. Hover to
@@ -85,9 +102,41 @@ which is private), so they show the real interface, not a mock-up:
   local change for the renders only, not committed to the app);
 - `assets/nashrati/splash.webp` — the launch screen, the same in both.
 
-The strip shows the set for the site's language. To refresh them, run that test in the app repository (and again with
-`RENDER_DARK=1`), then crop and convert the chosen captures from
-`build/screens/` to 640px-wide WebP.
+The viewer shows the set for the site's language. To refresh them, run that
+test in the app repository (and again with `RENDER_DARK=1`), then crop and
+convert the chosen captures from `build/screens/` to 640px-wide WebP.
+
+## eDawam screens
+
+The eDawam screens are real renders of the app's own layouts, not mock-ups:
+a Paparazzi test (layoutlib, the Android 15 renderer, as a Pixel 5) inflates
+the app's views and fills them through its own logic classes, strings and
+Cairo font, with sample data (no real student), in a scratch copy of the
+private app repository. They show the light theme, without the phone's status
+and navigation bars.
+
+- `assets/edawam/en/` and `assets/edawam/ar/` — the same screens in each
+  language, at 640px-wide WebP; the viewer shows the set for the site's
+  language.
+
+## Project covers
+
+The cards of projects without screenshots of their own, and the covers of
+Nashrati and eDawam, are drawn in HTML in `_src/covers/`, in the site's fonts
+and colors (`covers.css`), and rendered to 1280 × 800 WebP:
+
+```
+node _src/covers.js                    # every cover
+node _src/covers.js edawam nashrati    # only these
+```
+
+(It needs the same one-time setup as the CV below; `CHROMIUM_PATH=/path/to/chromium`
+uses a browser already on the machine.)
+
+Each source names its output in `<meta name="output">` (with `{lang}` and
+`data-langs="en ar"` for a cover drawn in both languages). The covers stay dark
+in both themes. The pattern-recognition cover captures this page's own Lab
+chart, so check its crop after changing the Lab.
 
 ## Languages
 
@@ -129,9 +178,12 @@ How it behaves:
   there is no opening sequence, pinned cover, parallax or count-up.
 - The pointer ring, magnetic buttons and hover previews only exist for a mouse
   or trackpad; the system cursor is never hidden.
-- Skip link, landmarks, visible focus, `aria-live` for the form and the Lab,
-  keyboard-operable phone strip and Lab, and a native `<dialog>` certificate
-  viewer that holds the page still behind it and returns focus on Escape.
+- Skip link, landmarks, visible focus, `aria-live` for the form, the Lab and
+  the project carousel, a keyboard-operable carousel and Lab, and native
+  `<dialog>` project and certificate viewers that hold the page still behind
+  them and return focus on Escape. With `prefers-reduced-motion` the carousel
+  moves without a glide or a fling, and the viewer opens without its
+  transition.
 - Light/dark theme follows `prefers-color-scheme`, remembers an explicit
   choice, and is resolved before first paint so nothing flashes.
 
@@ -153,9 +205,11 @@ python3 -c "import re,hashlib,base64;s=open('index.html',encoding='utf-8').read(
 
 ## Tests
 
-Dev-only Playwright smoke tests cover the console, theme, filters, the contact
-form and its CSP, certificates, the Lab, and the language switch (including a
-check that every marked string has its Arabic):
+Dev-only Playwright smoke tests cover the console, theme, the project carousel
+(its buttons, keys and drag) and viewer (Back and Forward, `#work-` addresses,
+Escape), every project picture in both languages, the contact form and its
+CSP, certificates, the Lab, and the language switch (including a check that
+every marked string has its Arabic):
 
 ```bash
 npm install

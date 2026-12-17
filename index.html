@@ -375,363 +375,495 @@
           </header>
         </div>
 
-        <!-- Lead case study: Nashrati. The screens are rendered from the app's
-             own Flutter code by its screen-capture test, in English (en/) and in
-             Arabic (ar/); they follow the site's language (script.js §10). -->
-        <article class="feature" id="nashrati" aria-labelledby="nashrati-title">
-          <div class="container feature-grid">
-            <div class="feature-copy">
-              <p class="project-label reveal" data-i18n="nash.label">Lead project · Team leader · Mobile &amp; AI</p>
-              <h3 class="feature-title reveal" id="nashrati-title"><span class="ar" lang="ar" dir="rtl">نشرتي</span> Nashrati</h3>
-              <p class="feature-lede reveal" data-i18n="nash.lede">
-                AI-assisted news drafting for field reporters. Record an interview where the
-                story is happening; Nashrati transcribes it, pulls out the people, places, and
-                dates, and hands back a structured draft for a journalist or an editor to
-                review before anything is published.
-              </p>
-              <p class="feature-role reveal" data-i18n="nash.role">
-                Nashrati is a team platform in four parts — a Laravel API, a React dashboard,
-                Python AI services, and a Flutter mobile app — built at TAQAT Academy.
-                <strong>As team leader I own the product scope and the architecture across all
-                four parts</strong>, coordinate the team through a <span class="nowrap">12-week</span> build cycle, and have
-                presented the product to mentors, including at the program's ideas showcase.
-                I also built the mobile app myself: its architecture, offline sync, audio
-                capture, and its Arabic and English interface.
-              </p>
-            </div>
+        <!-- The projects. Without script.js this is a list: each project's card,
+             then its case study and its pictures. script.js §10 turns it into a
+             curved carousel (drag, swipe, arrow keys, the buttons below) whose
+             cards open the case study in a full-screen viewer (<dialog id="viewer">
+             at the end of the page). The case study is moved into the viewer and
+             back, so its translations keep working; the gallery is built from the
+             card's cover and the pictures listed under .work-shots.
+             Pictures that differ by language swap their src through i18n.js. -->
+        <div class="works" id="works">
+          <div class="works-stage" id="works-stage">
+            <ol class="works-track" id="projects-grid" aria-label="Selected projects" data-i18n-attr="aria-label:work.listAria">
 
-            <div class="feature-side">
-              <dl class="feature-stats reveal">
-                <div><dt data-i18n="nash.roleT">My role</dt><dd class="is-text" data-i18n="nash.roleV">Team leader</dd></div>
-                <div><dt data-i18n="nash.builtT">App built</dt><dd class="is-text" data-i18n="nash.builtV">Aug – Oct 2026</dd></div>
-                <div><dt data-i18n="nash.testsT">Mobile-app tests</dt><dd><span data-count="1500">1,500</span>+</dd></div>
-                <div><dt data-i18n="nash.langT">Languages</dt><dd class="is-text" data-i18n="nash.langV">Arabic + English</dd></div>
-              </dl>
-              <ul class="feature-points reveal">
-                <li data-i18n="nash.p1"><strong>Field capture.</strong> Record or import audio — even lift it out of a video — and keep recording with the app in the background.</li>
-                <li data-i18n="nash.p2"><strong>Offline-first.</strong> Drafts and tasks keep working without a connection, then sync when it returns.</li>
-                <li data-i18n="nash.p3"><strong>AI you can check.</strong> Transcript, extracted entities, and a clearly labeled AI suggestion, beside the journalist's own words.</li>
-                <li data-i18n="nash.p4"><strong>Two workflows.</strong> Reporter-to-editor approval for newsrooms; post, export, and publish to Telegram for freelancers.</li>
-              </ul>
-              <ul class="project-tags reveal" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                <li>Flutter</li><li>Dart</li><li data-i18n="tag.clean">Clean Architecture</li><li>BLoC / Cubit</li><li>REST API</li><li data-i18n="tag.offline">Offline sync</li><li data-i18n="tag.arEn">Arabic RTL + English</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="phones-wrap">
-            <div class="phones" id="phones" tabindex="0" role="region" aria-label="Nashrati app screens — scroll sideways for more" data-i18n-attr="aria-label:nash.phonesAria">
-              <ol class="phones-track">
-                <li class="phone">
-                  <figure>
-                    <div class="phone-frame"><div class="phone-screen" data-tone="dark">
+              <li class="work" id="work-nashrati" data-accent="#4b78f0">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">01</span><span class="work-kicker" data-i18n="nash.kicker">Mobile &amp; AI · Team leader</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/nashrati/cover-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="Nashrati: the name in Arabic and English above three of the app's screens: the reports overview, a live audio recording, and a report's details." data-caption="Cover"
+                         data-i18n-attr="src:nash.cover,alt:nash.coverAlt,data-caption:work.coverCap">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-nashrati"><span class="work-name"><span class="ar" lang="ar" dir="rtl">نشرتي</span> Nashrati</span></a></h3>
+                  <p class="work-sum" data-i18n="nash.sum">AI-assisted news drafting for field reporters, from the interview to a draft for an editor to review.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="nash.label">Lead project · Team leader · Mobile &amp; AI</p>
+                    <p class="feature-lede" data-i18n="nash.lede">
+                      AI-assisted news drafting for field reporters. Record an interview where the
+                      story is happening; Nashrati transcribes it, pulls out the people, places, and
+                      dates, and hands back a structured draft for a journalist or an editor to
+                      review before anything is published.
+                    </p>
+                    <p class="feature-role" data-i18n="nash.role">
+                      Nashrati is a team platform in four parts — a Laravel API, a React dashboard,
+                      Python AI services, and a Flutter mobile app — built at TAQAT Academy.
+                      <strong>As team leader I own the product scope and the architecture across all
+                      four parts</strong>, coordinate the team through a <span class="nowrap">12-week</span> build cycle, and have
+                      presented the product to mentors, including at the program's ideas showcase.
+                      I also built the mobile app myself: its architecture, offline sync, audio
+                      capture, and its Arabic and English interface.
+                    </p>
+                    <dl class="feature-stats">
+                      <div><dt data-i18n="nash.roleT">My role</dt><dd class="is-text" data-i18n="nash.roleV">Team leader</dd></div>
+                      <div><dt data-i18n="nash.builtT">App built</dt><dd class="is-text" data-i18n="nash.builtV">Aug – Oct 2026</dd></div>
+                      <div><dt data-i18n="nash.testsT">Mobile-app tests</dt><dd><span data-count="1500">1,500</span>+</dd></div>
+                      <div><dt data-i18n="nash.langT">Languages</dt><dd class="is-text" data-i18n="nash.langV">Arabic + English</dd></div>
+                    </dl>
+                    <ul class="feature-points">
+                      <li data-i18n="nash.p1"><strong>Field capture.</strong> Record or import audio — even lift it out of a video — and keep recording with the app in the background.</li>
+                      <li data-i18n="nash.p2"><strong>Offline-first.</strong> Drafts and tasks keep working without a connection, then sync when it returns.</li>
+                      <li data-i18n="nash.p3"><strong>AI you can check.</strong> Transcript, extracted entities, and a clearly labeled AI suggestion, beside the journalist's own words.</li>
+                      <li data-i18n="nash.p4"><strong>Two workflows.</strong> Reporter-to-editor approval for newsrooms; post, export, and publish to Telegram for freelancers.</li>
+                    </ul>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>Flutter</li><li>Dart</li><li data-i18n="tag.clean">Clean Architecture</li><li>BLoC / Cubit</li><li>REST API</li><li data-i18n="tag.offline">Offline sync</li><li data-i18n="tag.arEn">Arabic RTL + English</li>
+                    </ul>
+                  </div>
+                  <!-- Rendered from the app's own Flutter code by its screen-capture
+                       test, in English (en/) and in Arabic (ar/). -->
+                  <ul class="work-shots" data-frame="phone">
+                    <li><figure>
                       <img src="assets/nashrati/splash.webp" width="640" height="1316" loading="lazy" decoding="async"
                            alt="Nashrati launch screen: the blue N-and-microphone logo on a dark navy background." data-i18n-attr="alt:alt.splash">
-                    </div></div>
-                    <figcaption><span class="num">01</span><span data-i18n="shot.launch">Launch</span></figcaption>
-                  </figure>
-                </li>
-                <li class="phone">
-                  <figure>
-                    <div class="phone-frame"><div class="phone-screen">
-                      <img src="assets/nashrati/en/reports.webp" data-shot="reports" width="640" height="1316" loading="lazy" decoding="async"
-                           alt="Reports feed: summary counters, status filters, and report cards marked ready for review, processing failed with a retry button, and changes requested." data-i18n-attr="alt:alt.reports">
-                    </div></div>
-                    <figcaption><span class="num">02</span><span data-i18n="shot.reports">Reports feed</span></figcaption>
-                  </figure>
-                </li>
-                <li class="phone">
-                  <figure>
-                    <div class="phone-frame"><div class="phone-screen" data-tone="dark">
-                      <img src="assets/nashrati/en/record.webp" data-shot="record" width="640" height="1316" loading="lazy" decoding="async"
-                           alt="Audio recorder in dark mode: a live waveform, a running timer, pause and stop controls, and options to upload audio or extract it from a video." data-i18n-attr="alt:alt.record">
-                    </div></div>
-                    <figcaption><span class="num">03</span><span data-i18n="shot.record">Recording, live</span></figcaption>
-                  </figure>
-                </li>
-                <li class="phone">
-                  <figure>
-                    <div class="phone-frame"><div class="phone-screen">
-                      <img src="assets/nashrati/en/draft.webp" data-shot="draft" width="640" height="1975" loading="lazy" decoding="async"
-                           alt="Report detail: a four-step status rail, the original field recording with a player, the AI-generated draft marked as an AI suggestion, the transcript, and the extracted entities." data-i18n-attr="alt:alt.draft">
-                    </div></div>
-                    <figcaption><span class="num">04</span><span data-i18n="shot.draft">AI draft &amp; transcript</span></figcaption>
-                  </figure>
-                </li>
-                <li class="phone">
-                  <figure>
-                    <div class="phone-frame"><div class="phone-screen" data-tone="dark">
-                      <img src="assets/nashrati/en/tasks.webp" data-shot="tasks" width="640" height="1316" loading="lazy" decoding="async"
-                           alt="Tasks screen in dark mode: counters for waiting, urgent, and completed work, followed by task cards with retry and open-report actions." data-i18n-attr="alt:alt.tasks">
-                    </div></div>
-                    <figcaption><span class="num">05</span><span data-i18n="shot.tasks">What still needs me</span></figcaption>
-                  </figure>
-                </li>
-                <li class="phone">
-                  <figure>
-                    <div class="phone-frame"><div class="phone-screen">
-                      <img src="assets/nashrati/en/notifications.webp" data-shot="notifications" width="640" height="1280" loading="lazy" decoding="async"
-                           alt="Notification center: processing finished, processing failed, a newly assigned task, a revision request, and an approval, each linking to its report." data-i18n-attr="alt:alt.notifications">
-                    </div></div>
-                    <figcaption><span class="num">06</span><span data-i18n="shot.notifications">Notifications</span></figcaption>
-                  </figure>
-                </li>
-              </ol>
-            </div>
+                      <figcaption data-i18n="shot.launch">Launch</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/nashrati/en/reports.webp" width="640" height="1316" loading="lazy" decoding="async"
+                           alt="Reports feed: summary counters, status filters, and report cards marked ready for review, processing failed with a retry button, and changes requested." data-i18n-attr="src:shot.reportsSrc,alt:alt.reports">
+                      <figcaption data-i18n="shot.reports">Reports feed</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/nashrati/en/record.webp" width="640" height="1316" loading="lazy" decoding="async"
+                           alt="Audio recorder in dark mode: a live waveform, a running timer, pause and stop controls, and options to upload audio or extract it from a video." data-i18n-attr="src:shot.recordSrc,alt:alt.record">
+                      <figcaption data-i18n="shot.record">Recording, live</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/nashrati/en/draft.webp" width="640" height="1975" loading="lazy" decoding="async"
+                           alt="Report detail: a four-step status rail, the original field recording with a player, the AI-generated draft marked as an AI suggestion, the transcript, and the extracted entities." data-i18n-attr="src:shot.draftSrc,alt:alt.draft">
+                      <figcaption data-i18n="shot.draft">AI draft &amp; transcript</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/nashrati/en/tasks.webp" width="640" height="1316" loading="lazy" decoding="async"
+                           alt="Tasks screen in dark mode: counters for waiting, urgent, and completed work, followed by task cards with retry and open-report actions." data-i18n-attr="src:shot.tasksSrc,alt:alt.tasks">
+                      <figcaption data-i18n="shot.tasks">What still needs me</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/nashrati/en/notifications.webp" width="640" height="1280" loading="lazy" decoding="async"
+                           alt="Notification center: processing finished, processing failed, a newly assigned task, a revision request, and an approval, each linking to its report." data-i18n-attr="src:shot.notificationsSrc,alt:alt.notifications">
+                      <figcaption data-i18n="shot.notifications">Notifications</figcaption>
+                    </figure></li>
+                  </ul>
+                </div>
+              </li>
 
-            <div class="container phones-bar">
-              <div class="phones-controls js-only">
-                <div class="phones-progress" aria-hidden="true"><i id="phones-progress"></i></div>
-                <button class="round-btn" id="phones-prev" type="button" aria-label="Previous screens" data-i18n-attr="aria-label:nash.prev" aria-controls="phones">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-                </button>
-                <button class="round-btn" id="phones-next" type="button" aria-label="Next screens" data-i18n-attr="aria-label:nash.next" aria-controls="phones">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-              </div>
-            </div>
+              <li class="work" id="work-edawam" data-accent="#f2a033">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">02</span><span class="work-kicker" data-i18n="edw.kicker">Android app · Live</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/edawam/cover-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="eDawam: the app's home screen in front of the word eDAWAM, between its course and calendar screens." data-caption="Cover"
+                         data-i18n-attr="src:edw.cover,alt:edw.coverAlt,data-caption:work.coverCap">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-edawam"><span class="work-name" data-i18n="edw.title">eDawam</span></a></h3>
+                  <p class="work-sum" data-i18n="edw.sum">A light Android app for Gaza's university students: Moodle courses, deadlines, and grades, even offline.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="edw.label">Featured · Android app · Live</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="edw.d1">Students at Gaza's universities follow their courses on Moodle, often on an old phone and a weak, metered connection. The site is heavy, nothing opens offline, and at three of these universities, mine included, the official Moodle app doesn't work.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="edw.d2">I'm the product owner and directed the build: I made the key calls, from the name to which features came first. I tested it on my own account, and I hold the signing key and run the Telegram channel.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="edw.d3">A native Kotlin app with only two libraries, OkHttp and coroutines. It talks to each Moodle site directly, with no server in between: through Moodle's mobile service where it's on, otherwise through the site's own pages and sign-in. What it reads stays on the phone, so the last copy opens offline, and deadline reminders, a GPA calculator, exam countdowns, notes, and search need no connection.</dd></div>
+                      <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="edw.d4"><strong>Released on December 16, 2026</strong>: <strong>8 universities and colleges</strong> to pick from, plus any other Moodle site, and an APK <strong>under 1&nbsp;MB</strong> for <strong>Android&nbsp;5</strong> and up.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>Kotlin</li><li>Android</li><li>OkHttp</li><li>Coroutines</li><li>Moodle Web Services</li><li>JUnit</li><li>GitHub Actions</li>
+                    </ul>
+                    <div class="project-links">
+                      <!-- The project page first: it has the install steps. -->
+                      <a class="project-link--primary" href="https://github.com/aborezq/dawam" target="_blank" rel="noopener noreferrer" aria-label="eDawam on GitHub: install steps and privacy, in Arabic" data-i18n-attr="aria-label:aria.edwRepo" data-i18n="link.github">GitHub ↗</a>
+                      <a href="https://github.com/aborezq/dawam/releases/latest/download/dawam.apk" rel="noopener noreferrer" aria-label="Download APK: eDawam for Android" data-i18n-attr="aria-label:aria.edwApk" data-i18n="link.apk">Download APK ↓</a>
+                      <a href="https://t.me/dawamapp" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel: eDawam" data-i18n-attr="aria-label:aria.edwTg" data-i18n="link.channel">Telegram channel ↗</a>
+                    </div>
+                  </div>
+                  <!-- Rendered from the app's own layouts (see README, "eDawam screens"). -->
+                  <ul class="work-shots" data-frame="phone">
+                    <li><figure>
+                      <img src="assets/edawam/en/home.webp" width="640" height="1387" loading="lazy" decoding="async"
+                           alt="Home: the next deadline, Assignment 3 in Artificial Intelligence, counting down 1 day, 13 hours and 59 minutes, with an Open assignment button and a reminder bell, then the next exam and this week's tasks, one of them overdue." data-i18n-attr="src:edw.s1,alt:edw.s1Alt">
+                      <figcaption data-i18n="edw.c1">Home</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/edawam/en/course.webp" width="640" height="1387" loading="lazy" decoding="async"
+                           alt="A course page, Artificial Intelligence at 64% done: the Neural networks section with a lecture PDF saved on the phone, a submitted assignment graded 18 / 20 with the teacher's note, slides to download, and an assignment not submitted yet." data-i18n-attr="src:edw.s2,alt:edw.s2Alt">
+                      <figcaption data-i18n="edw.c2">Course</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/edawam/en/calendar.webp" width="640" height="1387" loading="lazy" decoding="async"
+                           alt="Calendar, December 2026: dots on the days with work, today ringed and tomorrow selected, filters for assignments, quizzes and the student's own events, and tomorrow's assignment with its reminder on." data-i18n-attr="src:edw.s3,alt:edw.s3Alt">
+                      <figcaption data-i18n="edw.c3">Calendar</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/edawam/en/gpa.webp" width="640" height="1387" loading="lazy" decoding="async"
+                           alt="GPA calculator: an expected cumulative average of 83.87 out of 100, from the average and hours before this semester plus this semester's courses, one of them retaken." data-i18n-attr="src:edw.s4,alt:edw.s4Alt">
+                      <figcaption data-i18n="edw.c4">GPA</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/edawam/en/exams.webp" width="640" height="1387" loading="lazy" decoding="async"
+                           alt="My exams: a countdown to the next exam, a practical in Digital Image Processing in 11 days, then three finals in January and two past midterms." data-i18n-attr="src:edw.s5,alt:edw.s5Alt">
+                      <figcaption data-i18n="edw.c5">Exams</figcaption>
+                    </figure></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="work" id="work-socialty" data-accent="#7656f0">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">03</span><span class="work-kicker" data-i18n="soc.kicker">AI product · Live</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/socialty/site-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="The Socialty landing page in dark mode: the headline “Create once. Connect everywhere.” above buttons to start creating or to try the app with a demo account, and an illustrative studio card that turns one draft into LinkedIn, Facebook Page, and Instagram versions." data-caption="The website"
+                         data-i18n-attr="src:soc.shot,alt:soc.shotAlt,data-caption:soc.shotT">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-socialty"><span class="work-name">Socialty</span></a></h3>
+                  <p class="work-sum" data-i18n="soc.sum">Write an announcement once: AI drafts a post for each network, and a person approves it.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="soc.label">Featured · AI product · Live</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="soc.d1">Every announcement from our GDG on Campus chapter at <span class="nowrap">Al-Aqsa</span> University has to be rewritten for LinkedIn, Facebook, and Instagram. AI can draft those versions, but a person still has to decide what goes out.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="soc.d2">I'm the product owner and directed the build: I made the key calls, from hosting to the public demo and the Instagram setup, and I run it for our chapter's social media.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="soc.d3">A React and TypeScript app on a Laravel API with queue workers and a scheduler. Write an idea once, and a <span class="nowrap">Gemini-powered</span> agent drafts a native post for each network. It has eight tools, and none of them can approve, schedule, or publish. Approval is tied to the exact version, so any edit revokes it. English and Arabic, light and dark.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Laravel</li><li>PostgreSQL</li><li>Gemini API</li><li>Playwright</li>
+                    </ul>
+                    <div class="project-links">
+                      <a class="project-link--primary" href="https://socialty.online/" target="_blank" rel="noopener noreferrer" aria-label="Website: Socialty" data-i18n-attr="aria-label:aria.socSite" data-i18n="link.site">Website ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="work" id="work-solar-power" data-accent="#f2c04e">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">04</span><span class="work-kicker" data-i18n="psp.kicker">Team project · In progress</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/solar-power/site-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="The Solar Power website: solar panels on a Gaza rooftop at sunset, under the headline “Know your energy before your day begins.” and a button to start free on Telegram." data-caption="The website"
+                         data-i18n-attr="src:psp.shot,alt:psp.shotAlt,data-caption:psp.shotT">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-solar-power"><span class="work-name">Solar Power</span></a></h3>
+                  <p class="work-sum" data-i18n="psp.sum">A daily plan on Telegram for Gaza homes on solar: when the battery fills, when to run heavy loads.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="psp.label">Featured · Team project · In progress</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="psp.d1">Homes in Gaza that run on rooftop solar and a battery have to guess when the battery will be full and when it's safe to switch on heavy appliances, and a cloudy day catches them out.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="psp.d2">Built the Telegram bot in a team of two, while my teammate built the forecast engine: the button-based sign-up, the commands, every Arabic message and how it reads on a phone, and the webhook and Telegram client. I also set up the repository, the shared contracts, and the database schema.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="psp.d3">One Cloudflare Worker on the free plan. Every morning it turns <span class="nowrap">Open-Meteo's</span> solar forecast into a plan for each home: output hour by hour, when the battery will be full, and the best time for heavy loads. One tap in the evening ("Did your battery fill today?") teaches it each home's correction factor.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Queues</li><li>Telegram Bot API</li><li>Open-Meteo</li><li>Vitest</li>
+                    </ul>
+                    <div class="project-links">
+                      <a class="project-link--primary" href="https://solar-power-web.solarpowergaza.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Website: Solar Power" data-i18n-attr="aria-label:aria.spSite" data-i18n="link.site">Website ↗</a>
+                      <a href="https://t.me/SolarPowerGazaBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot: Solar Power" data-i18n-attr="aria-label:aria.spBot" data-i18n="link.bot">Telegram bot ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="work" id="work-moodle-watcher" data-accent="#2f9fe0">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">05</span><span class="work-kicker" data-i18n="pmw.kicker">Automation</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/covers/moodle-watcher.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="Moodle Watcher, drawn as a gold scan line passing a new row in a column of courses, then circling the first 20 minutes of a clock around a paper plane for Telegram, under a calendar with one day ticked." data-caption="Cover"
+                         data-i18n-attr="alt:pmw.coverAlt,data-caption:work.coverCap">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-moodle-watcher"><span class="work-name">Moodle Watcher</span></a></h3>
+                  <p class="work-sum" data-i18n="pmw.sum">Checks every enrolled Moodle course and alerts on Telegram within 20 minutes of a new post.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="pmw.label">Featured · Automation</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="pmw.d1">New files, assignments, and quizzes appear on the university's Moodle without notice, spread across every course, and deadlines are easy to miss.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="pmw.d2">Designed and built the whole system: the Moodle scanner, the Telegram bot, the scheduling, and the tests.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="pmw.d3">A Python scanner checks every enrolled course. A Telegram bot on Cloudflare Workers answers commands and starts scans on GitHub Actions, and deadlines sync to Google Calendar with reminders.</dd></div>
+                      <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="pmw.d4"><strong>Alerts within 20 minutes</strong> of a new post, deadline reminders, a <strong>channel for classmates</strong>, and <strong>68 automated tests</strong>.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>Python</li><li>BeautifulSoup</li><li>Telegram Bot API</li><li>Cloudflare Workers</li><li>GitHub Actions</li><li>Google Calendar API</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+
+              <li class="work" id="work-bank-churn" data-accent="#e0715f">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">06</span><span class="work-kicker" data-i18n="p1.kicker">Machine learning</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/covers/bank-churn.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="Bank customer churn, drawn as one hundred customers in a ten-by-ten grid, 80 rings who stayed and 20 gold dots who left, beside the score 0.855 ROC-AUC and the share 20%." data-caption="Cover"
+                         data-i18n-attr="alt:p1.coverAlt,data-caption:work.coverCap">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-bank-churn"><span class="work-name" data-i18n="p1.title">Bank Customer Churn Prediction</span></a></h3>
+                  <p class="work-sum" data-i18n="p1.sum">Which bank customers will leave? 0.855 ROC-AUC on held-out data with tuned XGBoost.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="p1.label">Featured · Machine Learning</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="p1.d1">Identify customers at risk of leaving while handling an imbalanced churn class.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="p1.d2">Built the complete notebook workflow, from data quality checks and EDA to model evaluation and interpretation.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="p1.d3">Compared logistic regression, random forest, tuned XGBoost, and an MLP using stratified train, validation, and test splits.</dd></div>
+                      <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="p1.d4"><strong>0.855 ROC-AUC</strong> and <strong>72.5% recall</strong> on the held-out test set with tuned XGBoost — 10,000 customers, about 20% of whom left.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li>
+                    </ul>
+                    <div class="project-links">
+                      <a class="project-link--primary" href="https://github.com/aborezq/Bank-Customer-Churn-Prediction/blob/main/Churn_Project_Ai.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="link.notebook">View notebook <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://github.com/aborezq/Bank-Customer-Churn-Prediction" target="_blank" rel="noopener noreferrer" aria-label="Customer Churn Prediction source code on GitHub" data-i18n-attr="aria-label:aria.churn" data-i18n="link.source">Source code ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="work" id="work-gaza-aid" data-accent="#3fa874">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">07</span><span class="work-kicker" data-i18n="p2.kicker">Web · Course project</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/gaza-aid/site-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="The Gaza Aid Portal home page: a blue header with links to Register, Status, Report, and Contact and a button that switches to Arabic, then the headline “Gaza Aid Registration Portal” over a line about registering once for aid from various NGOs and checking your status, four tiles (Fast, Safe, For All, Bilingual), and the start of a “How It Works” list." data-caption="The website"
+                         data-i18n-attr="src:p2.shot,alt:p2.shotAlt,data-caption:p2.shotT">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-gaza-aid"><span class="work-name" data-i18n="p2.title">Gaza Aid Portal</span></a></h3>
+                  <p class="work-sum" data-i18n="p2.sum">Aid registration, status checks, and problem reports in one site, in English and Arabic.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="p2.label">Featured · Web · Course project</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="p2.d1">Make humanitarian resources, reporting, registration, and request-status tools easier to find in one interface.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="p2.d2">Designed and built the complete multi-page experience, including responsive navigation, forms, and an English/Arabic switch that flips the layout to right-to-left.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="p2.d3">Created a lightweight front end with semantic HTML, custom CSS, and vanilla JavaScript, plus PHP form endpoints.</dd></div>
+                      <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="p2.d4"><strong>3 core flows</strong> (register once, check status by ID or phone, report a problem) in <strong>English and Arabic</strong>, with client- and server-side validation.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
+                    </ul>
+                    <div class="project-links">
+                      <a class="project-link--primary" href="https://aborezq.github.io/Mohammed_Awad_Gaza_Aid/" target="_blank" rel="noopener noreferrer" aria-label="Live demo: the Gaza Aid website" data-i18n-attr="aria-label:aria.gazaLive" data-i18n="link.demo">Live demo ↗</a>
+                      <a href="https://github.com/aborezq/Mohammed_Awad_Gaza_Aid" target="_blank" rel="noopener noreferrer" aria-label="Source code of Gaza Aid on GitHub" data-i18n-attr="aria-label:aria.gazaCode" data-i18n="link.code">Code ↗</a>
+                    </div>
+                  </div>
+                  <ul class="work-shots" data-frame="page">
+                    <li><figure>
+                      <img src="assets/gaza-aid/register-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                           alt="The Gaza Aid Portal registration page: the headline “Register for Humanitarian Aid” and a note to fill out the form once, above the Registration Form with fields for full name, national ID number, and phone number." data-i18n-attr="src:p2.regSrc,alt:p2.regAlt">
+                      <figcaption data-i18n="p2.regT">Registration form</figcaption>
+                    </figure></li>
+                    <li><figure>
+                      <img src="assets/gaza-aid/status-en.webp" width="1280" height="800" loading="lazy" decoding="async"
+                           alt="The Gaza Aid Portal status page: the headline “Check Registration Status”, then a Status Lookup form with one field for a national ID or phone number and a Check button." data-i18n-attr="src:p2.statusSrc,alt:p2.statusAlt">
+                      <figcaption data-i18n="p2.statusT">Status check</figcaption>
+                    </figure></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="work" id="work-pattern-recognition" data-accent="#d9b36a">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">08</span><span class="work-kicker" data-i18n="p3.kicker">Research</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/covers/pattern-recognition.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="Pattern recognition research, drawn as the Lab's chart split by a gold line: the same customers in raw units, where the k-NN map falls into horizontal bands, and standardized, where the boundary follows age." data-caption="Cover"
+                         data-i18n-attr="alt:p3.coverAlt,data-caption:work.coverCap">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-pattern-recognition"><span class="work-name" data-i18n="p3.title">Pattern Recognition Research</span></a></h3>
+                  <p class="work-sum" data-i18n="p3.sum">When feature scaling changes which classifier wins: on synthetic data, SVM climbs from 0.70 to 0.98.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="p3.label">Featured · Research</p>
+                    <dl class="project-case-details">
+                      <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="p3.d1">Understand when feature scaling changes which classifier is the best choice for a pattern-recognition task.</dd></div>
+                      <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="p3.d2">Framed the research question, compared algorithm sensitivity, and organized the findings into a focused technical report.</dd></div>
+                      <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="p3.d3">Analyzed distance-based (k-NN), margin-based (SVM), linear (logistic regression), tree-based, and probabilistic (naive Bayes) classifiers on raw, min-max, and z-score features.</dd></div>
+                      <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="p3.d4"><strong>A ranking inversion:</strong> on a controlled synthetic dataset, a scale-invariant model wins on raw data (naive Bayes, 0.95); once the features are standardized, <strong>SVM climbs from 0.70 to 0.98</strong> and k-NN from 0.71 to 0.97, overtaking it.</dd></div>
+                    </dl>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li data-i18n="tag.pattern">Pattern Recognition</li><li data-i18n="tag.scaling">Feature Scaling</li><li data-i18n="tag.research">Research</li>
+                    </ul>
+                    <div class="project-links">
+                      <a class="project-link--primary" href="https://github.com/aborezq/Pattern-Recognition-Research/blob/main/Pattern_Recognition_Research.pdf" target="_blank" rel="noopener noreferrer" data-i18n="link.paper">Read paper <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://github.com/aborezq/Pattern-Recognition-Research" target="_blank" rel="noopener noreferrer" aria-label="Pattern Recognition Research repository on GitHub" data-i18n-attr="aria-label:aria.prRepo" data-i18n="link.repo">Repository ↗</a>
+                      <a href="#lab" aria-label="Try it in the Lab: the idea behind this research" data-i18n-attr="aria-label:aria.prLab" data-i18n="link.lab">Try it in the Lab ↓</a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="work" id="work-ml-survey" data-accent="#3aa69b">
+                <div class="work-card">
+                  <p class="work-top"><span class="work-num">09</span><span class="work-kicker" data-i18n="p4.kicker">Survey paper</span></p>
+                  <div class="work-window">
+                    <img class="work-cover" src="assets/covers/ml-survey.webp" width="1280" height="800" loading="lazy" decoding="async"
+                         alt="The machine learning survey, drawn as a gold ML monogram beside a fanned stack of pages, the top one carrying a small neural-network figure." data-caption="Cover"
+                         data-i18n-attr="alt:p4.coverAlt,data-caption:work.coverCap">
+                  </div>
+                  <h3 class="work-title"><a class="work-open" href="#work-ml-survey"><span class="work-name" data-i18n="p4.title">Machine Learning Survey</span></a></h3>
+                  <p class="work-sum" data-i18n="p4.sum">A survey of ML paradigms, landmark architectures, applications, and AI ethics, for my AI course.</p>
+                  <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </div>
+                <div class="work-detail">
+                  <div class="work-info">
+                    <p class="project-label" data-i18n="p4.label">Survey paper · Artificial Intelligence course</p>
+                    <p class="project-desc" data-i18n="p4.desc">
+                      A survey paper for my Artificial Intelligence course: ML paradigms, landmark
+                      architectures, real-world applications, and AI ethics, with the
+                      churn-prediction pipeline as its practical part.
+                    </p>
+                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                      <li>Python</li><li data-i18n="tag.ds">Data Science</li><li data-i18n="tag.dl">Deep Learning</li>
+                    </ul>
+                    <div class="project-links">
+                      <a class="project-link--primary" href="https://github.com/aborezq/ML_Research/blob/main/Machine_Learning_Research.pdf" target="_blank" rel="noopener noreferrer" data-i18n="link.paper">Read paper <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://github.com/aborezq/ML_Research" target="_blank" rel="noopener noreferrer" aria-label="ML Research repository on GitHub" data-i18n-attr="aria-label:aria.mlRepo" data-i18n="link.repo">Repository ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+            </ol>
           </div>
-        </article>
 
+          <div class="container works-bar">
+            <p class="works-hint">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+              <span class="works-hint-drag" data-i18n="work.drag">Drag to explore</span>
+              <span class="works-hint-swipe" data-i18n="work.swipe">Swipe to explore</span>
+            </p>
+            <div class="works-controls">
+              <button class="round-btn" id="works-prev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:work.prev" aria-controls="projects-grid">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              </button>
+              <div class="works-progress" aria-hidden="true"><i id="works-progress"></i></div>
+              <button class="round-btn" id="works-next" type="button" aria-label="Next project" data-i18n-attr="aria-label:work.next" aria-controls="projects-grid">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <p class="works-count" aria-hidden="true"><span class="works-now" id="works-now">01</span><span class="works-of">/</span><span id="works-total">09</span></p>
+            <p class="sr-only" id="works-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Earlier coursework, folded under the carousel: it leads with the
+             strongest work. The rows carry on the carousel's numbering. -->
         <div class="container">
-          <div class="work-head">
-            <h3 class="work-heading reveal" data-i18n="work.more">More work</h3>
-            <div class="filter-bar reveal" role="group" aria-label="Filter projects by category" data-i18n-attr="aria-label:work.filterAria">
-              <button class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
-              <button class="filter-btn" data-filter="web" aria-pressed="false" data-i18n="filter.web">Web</button>
-              <button class="filter-btn" data-filter="ml" aria-pressed="false" data-i18n="filter.ml">ML &amp; Data</button>
-              <button class="filter-btn" data-filter="java" aria-pressed="false">Java</button>
-              <button class="filter-btn" data-filter="systems" aria-pressed="false" data-i18n="filter.sys">Systems &amp; Networks</button>
-            </div>
-          </div>
+          <details class="work-more" id="coursework">
+            <summary>
+              <span class="work-more-title" data-i18n="work.coursework">Earlier coursework</span>
+              <span class="work-more-meta" data-i18n="work.courseworkMeta">Java, networks, and control systems</span>
+              <span class="cert-chevron" aria-hidden="true"></span>
+            </summary>
+            <ol class="work-list-more">
+              <li class="project-card reveal">
+                <span class="work-index" aria-hidden="true"></span>
+                <div class="project-body">
+                  <h4 class="project-title" data-i18n="p5.title">IT Company</h4>
+                  <p class="project-desc" data-i18n="p5.desc">
+                    Java application modeling an IT company: OOP design, class
+                    relationships, collections (ArrayList), and file handling.
+                  </p>
+                  <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                    <li>Java</li><li data-i18n="tag.oop">OOP</li><li data-i18n="tag.collections">Collections</li><li data-i18n="tag.fileio">File I/O</li>
+                  </ul>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/aborezq/IT-Company" target="_blank" rel="noopener noreferrer" aria-label="Source code of IT Company on GitHub" data-i18n-attr="aria-label:aria.itCode" data-i18n="link.code">Code ↗</a>
+                </div>
+              </li>
 
-          <ol class="work-list" id="projects-grid">
+              <li class="project-card reveal">
+                <span class="work-index" aria-hidden="true"></span>
+                <div class="project-body">
+                  <h4 class="project-title" data-i18n="p6.title">Campus Network Design</h4>
+                  <p class="project-desc" data-i18n="p6.desc">
+                    Complete campus network in Cisco Packet Tracer: DHCP, RADIUS
+                    authentication, and WPA2-Enterprise wireless security.
+                  </p>
+                  <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                    <li>Packet Tracer</li><li>DHCP</li><li>RADIUS</li><li>WPA2-Enterprise</li>
+                  </ul>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/aborezq/Networking" target="_blank" rel="noopener noreferrer" aria-label="Topology files of Campus Network Design on GitHub" data-i18n-attr="aria-label:aria.netFiles" data-i18n="link.topology">Topology ↗</a>
+                </div>
+              </li>
 
-            <li class="project-card reveal" data-category="web">
-              <span class="work-index" aria-hidden="true"></span>
-              <div class="project-body">
-                <p class="project-label" data-i18n="soc.label">Featured · AI product · Live</p>
-                <h4 class="project-title">Socialty</h4>
-                <dl class="project-case-details">
-                  <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="soc.d1">Every announcement from our GDG on Campus chapter at <span class="nowrap">Al-Aqsa</span> University has to be rewritten for LinkedIn, Facebook, and Instagram. AI can draft those versions, but a person still has to decide what goes out.</dd></div>
-                  <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="soc.d2">I'm the product owner and directed the build: Claude Code agents wrote almost all of the code from a written build plan, logged their decisions, and had to pass test gates. I made the key calls, from hosting to the public demo and the Instagram setup, and I run it for our chapter's social media.</dd></div>
-                  <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="soc.d3">A React and TypeScript app on a Laravel API with queue workers and a scheduler. Write an idea once, and a <span class="nowrap">Gemini-powered</span> agent drafts a native post for each network. It has eight tools, and none of them can approve, schedule, or publish. Approval is tied to the exact version, so any edit revokes it. English and Arabic, light and dark.</dd></div>
-                  <div class="project-shot"><dt data-i18n="soc.shotT">The website</dt><dd><img src="assets/socialty/site-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The Socialty landing page in dark mode: the headline “Create once. Connect everywhere.” above buttons to start creating or to try the app with a demo account, and an illustrative studio card that turns one draft into LinkedIn, Facebook Page, and Instagram versions." data-i18n-attr="src:soc.shot,alt:soc.shotAlt"></dd></div>
-                </dl>
-                <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                  <li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Laravel</li><li>PostgreSQL</li><li>Gemini API</li><li>Claude Code</li><li>Playwright</li>
-                </ul>
-              </div>
-              <div class="project-links">
-                <a class="project-link--primary" href="https://socialty.online/" target="_blank" rel="noopener noreferrer" aria-label="Website: Socialty" data-i18n-attr="aria-label:aria.socSite" data-i18n="link.site">Website ↗</a>
-              </div>
-            </li>
+              <li class="project-card reveal">
+                <span class="work-index" aria-hidden="true"></span>
+                <div class="project-body">
+                  <h4 class="project-title" data-i18n="p7.title">Library System</h4>
+                  <p class="project-desc" data-i18n="p7.desc">
+                    Java library system built on my own generic stack, queue, linked list,
+                    and dynamic array (no built-in collections), with role-based access for
+                    students, employees, and librarians.
+                  </p>
+                  <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                    <li>Java</li><li data-i18n="tag.oop">OOP</li>
+                  </ul>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/aborezq/Library_System" target="_blank" rel="noopener noreferrer" aria-label="Source code of Library System on GitHub" data-i18n-attr="aria-label:aria.libCode" data-i18n="link.code">Code ↗</a>
+                </div>
+              </li>
 
-            <li class="project-card reveal" data-category="systems ml">
-              <span class="work-index" aria-hidden="true"></span>
-              <div class="project-body">
-                <p class="project-label" data-i18n="psp.label">Featured · Team project · In progress</p>
-                <h4 class="project-title">Solar Power</h4>
-                <dl class="project-case-details">
-                  <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="psp.d1">Homes in Gaza that run on rooftop solar and a battery have to guess when the battery will be full and when it's safe to switch on heavy appliances, and a cloudy day catches them out.</dd></div>
-                  <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="psp.d2">Built the Telegram bot in a team of two, while my teammate built the forecast engine: the button-based sign-up, the commands, every Arabic message and how it reads on a phone, and the webhook and Telegram client. I also set up the repository, the shared contracts, and the database schema.</dd></div>
-                  <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="psp.d3">One Cloudflare Worker on the free plan. Every morning it turns <span class="nowrap">Open-Meteo's</span> solar forecast into a plan for each home: output hour by hour, when the battery will be full, and the best time for heavy loads. One tap in the evening ("Did your battery fill today?") teaches it each home's correction factor.</dd></div>
-                  <div class="project-shot"><dt data-i18n="psp.shotT">The website</dt><dd><img src="assets/solar-power/site-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The Solar Power website: solar panels on a Gaza rooftop at sunset, under the headline “Know your energy before your day begins.” and a button to start free on Telegram." data-i18n-attr="src:psp.shot,alt:psp.shotAlt"></dd></div>
-                </dl>
-                <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                  <li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Queues</li><li>Telegram Bot API</li><li>Open-Meteo</li><li>Vitest</li>
-                </ul>
-              </div>
-              <div class="project-links">
-                <a class="project-link--primary" href="https://solar-power-web.solarpowergaza.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Website: Solar Power" data-i18n-attr="aria-label:aria.spSite" data-i18n="link.site">Website ↗</a>
-                <a href="https://t.me/SolarPowerGazaBot" target="_blank" rel="noopener noreferrer" aria-label="Open the Solar Power bot on Telegram" data-i18n-attr="aria-label:aria.spBot" data-i18n="link.bot">Telegram bot ↗</a>
-              </div>
-            </li>
-
-            <li class="project-card reveal" data-category="web systems">
-              <span class="work-index" aria-hidden="true"></span>
-              <div class="project-body">
-                <p class="project-label" data-i18n="pmw.label">Featured · Automation</p>
-                <h4 class="project-title">Moodle Watcher</h4>
-                <dl class="project-case-details">
-                  <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="pmw.d1">New files, assignments, and quizzes appear on the university's Moodle without notice, spread across every course, and deadlines are easy to miss.</dd></div>
-                  <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="pmw.d2">Designed and built the whole system: the Moodle scanner, the Telegram bot, the scheduling, and the tests.</dd></div>
-                  <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="pmw.d3">A Python scanner checks every enrolled course. A Telegram bot on Cloudflare Workers answers commands and starts scans on GitHub Actions, and deadlines sync to Google Calendar with reminders.</dd></div>
-                  <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="pmw.d4"><strong>Alerts within 20 minutes</strong> of a new post, deadline reminders, a <strong>channel for classmates</strong>, and <strong>68 automated tests</strong>.</dd></div>
-                </dl>
-                <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                  <li>Python</li><li>BeautifulSoup</li><li>Telegram Bot API</li><li>Cloudflare Workers</li><li>GitHub Actions</li><li>Google Calendar API</li>
-                </ul>
-              </div>
-            </li>
-
-            <li class="project-card reveal" data-category="ml">
-              <span class="work-index" aria-hidden="true"></span>
-              <div class="project-body">
-                <p class="project-label" data-i18n="p1.label">Featured · Machine Learning</p>
-                <h4 class="project-title" data-i18n="p1.title">Bank Customer Churn Prediction</h4>
-                <dl class="project-case-details">
-                  <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="p1.d1">Identify customers at risk of leaving while handling an imbalanced churn class.</dd></div>
-                  <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="p1.d2">Built the complete notebook workflow, from data quality checks and EDA to model evaluation and interpretation.</dd></div>
-                  <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="p1.d3">Compared logistic regression, random forest, tuned XGBoost, and an MLP using stratified train, validation, and test splits.</dd></div>
-                  <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="p1.d4"><strong>0.855 ROC-AUC</strong> and <strong>72.5% recall</strong> on the held-out test set with tuned XGBoost — 10,000 customers, about 20% of whom left.</dd></div>
-                </dl>
-                <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                  <li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li>
-                </ul>
-              </div>
-              <div class="project-links">
-                <a class="project-link--primary" href="https://github.com/aborezq/Bank-Customer-Churn-Prediction/blob/main/Churn_Project_Ai.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="link.notebook">View notebook <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-                <a href="https://github.com/aborezq/Bank-Customer-Churn-Prediction" target="_blank" rel="noopener noreferrer" aria-label="Customer Churn Prediction source code on GitHub" data-i18n-attr="aria-label:aria.churn" data-i18n="link.source">Source code ↗</a>
-              </div>
-            </li>
-
-            <li class="project-card reveal" data-category="web">
-              <span class="work-index" aria-hidden="true"></span>
-              <div class="project-body">
-                <p class="project-label" data-i18n="p2.label">Featured · Web · Course project</p>
-                <h4 class="project-title" data-i18n="p2.title">Gaza Aid Portal</h4>
-                <dl class="project-case-details">
-                  <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="p2.d1">Make humanitarian resources, reporting, registration, and request-status tools easier to find in one interface.</dd></div>
-                  <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="p2.d2">Designed and built the complete multi-page experience, including responsive navigation, forms, and an English/Arabic switch that flips the layout to right-to-left.</dd></div>
-                  <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="p2.d3">Created a lightweight front end with semantic HTML, custom CSS, and vanilla JavaScript, plus PHP form endpoints.</dd></div>
-                  <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="p2.d4"><strong>3 core flows</strong> (register once, check status by ID or phone, report a problem) in <strong>English and Arabic</strong>, with client- and server-side validation.</dd></div>
-                </dl>
-                <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                  <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
-                </ul>
-              </div>
-              <div class="project-links">
-                <a class="project-link--primary" href="https://aborezq.github.io/Mohammed_Awad_Gaza_Aid/" target="_blank" rel="noopener noreferrer" aria-label="Live demo: the Gaza Aid website" data-i18n-attr="aria-label:aria.gazaLive" data-i18n="link.demo">Live demo ↗</a>
-                <a href="https://github.com/aborezq/Mohammed_Awad_Gaza_Aid" target="_blank" rel="noopener noreferrer" aria-label="Source code of Gaza Aid on GitHub" data-i18n-attr="aria-label:aria.gazaCode" data-i18n="link.code">Code ↗</a>
-              </div>
-            </li>
-
-            <li class="project-card reveal" data-category="ml">
-              <span class="work-index" aria-hidden="true"></span>
-              <div class="project-body">
-                <p class="project-label" data-i18n="p3.label">Featured · Research</p>
-                <h4 class="project-title" data-i18n="p3.title">Pattern Recognition Research</h4>
-                <dl class="project-case-details">
-                  <div><dt data-i18n="case.problem">Problem</dt><dd data-i18n="p3.d1">Understand when feature scaling changes which classifier is the best choice for a pattern-recognition task.</dd></div>
-                  <div><dt data-i18n="case.mine">My contribution</dt><dd data-i18n="p3.d2">Framed the research question, compared algorithm sensitivity, and organized the findings into a focused technical report.</dd></div>
-                  <div><dt data-i18n="case.approach">Approach</dt><dd data-i18n="p3.d3">Analyzed distance-based (k-NN), margin-based (SVM), linear (logistic regression), tree-based, and probabilistic (naive Bayes) classifiers on raw, min-max, and z-score features.</dd></div>
-                  <div class="project-result"><dt data-i18n="case.result">Result</dt><dd data-i18n="p3.d4"><strong>A ranking inversion:</strong> on a controlled synthetic dataset, a scale-invariant model wins on raw data (naive Bayes, 0.95); once the features are standardized, <strong>SVM climbs from 0.70 to 0.98</strong> and k-NN from 0.71 to 0.97, overtaking it.</dd></div>
-                </dl>
-                <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                  <li data-i18n="tag.pattern">Pattern Recognition</li><li data-i18n="tag.scaling">Feature Scaling</li><li data-i18n="tag.research">Research</li>
-                </ul>
-              </div>
-              <div class="project-links">
-                <a class="project-link--primary" href="https://github.com/aborezq/Pattern-Recognition-Research/blob/main/Pattern_Recognition_Research.pdf" target="_blank" rel="noopener noreferrer" data-i18n="link.paper">Read paper <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-                <a href="https://github.com/aborezq/Pattern-Recognition-Research" target="_blank" rel="noopener noreferrer" aria-label="Pattern Recognition Research repository on GitHub" data-i18n-attr="aria-label:aria.prRepo" data-i18n="link.repo">Repository ↗</a>
-                <a href="#lab" aria-label="Try it in the Lab: the idea behind this research" data-i18n-attr="aria-label:aria.prLab" data-i18n="link.lab">Try it in the Lab ↓</a>
-              </div>
-            </li>
-
-            <li class="project-card reveal" data-category="ml">
-              <span class="work-index" aria-hidden="true"></span>
-              <div class="project-body">
-                <h4 class="project-title" data-i18n="p4.title">Machine Learning Survey</h4>
-                <p class="project-desc" data-i18n="p4.desc">
-                  A survey paper for my Artificial Intelligence course: ML paradigms, landmark
-                  architectures, real-world applications, and AI ethics, with the
-                  churn-prediction pipeline as its practical part.
-                </p>
-                <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                  <li>Python</li><li data-i18n="tag.ds">Data Science</li><li data-i18n="tag.dl">Deep Learning</li>
-                </ul>
-              </div>
-              <div class="project-links">
-                <a class="project-link--primary" href="https://github.com/aborezq/ML_Research/blob/main/Machine_Learning_Research.pdf" target="_blank" rel="noopener noreferrer" data-i18n="link.paper">Read paper <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-                <a href="https://github.com/aborezq/ML_Research" target="_blank" rel="noopener noreferrer" aria-label="ML Research repository on GitHub" data-i18n-attr="aria-label:aria.mlRepo" data-i18n="link.repo">Repository ↗</a>
-              </div>
-            </li>
-
-            <!-- Earlier coursework, folded: the list leads with the strongest work.
-                 Its rows keep the list's numbering; a filter that matches one opens it. -->
-            <li class="work-more-item reveal">
-              <details class="work-more" id="coursework">
-                <summary>
-                  <span class="work-more-title" data-i18n="work.coursework">Earlier coursework</span>
-                  <span class="work-more-meta" data-i18n="work.courseworkMeta">Java, networks, and control systems</span>
-                  <span class="cert-chevron" aria-hidden="true"></span>
-                </summary>
-                <ol class="work-list-more">
-                <li class="project-card reveal" data-category="java">
-                  <span class="work-index" aria-hidden="true"></span>
-                  <div class="project-body">
-                    <h4 class="project-title" data-i18n="p5.title">IT Company</h4>
-                    <p class="project-desc" data-i18n="p5.desc">
-                      Java application modeling an IT company: OOP design, class
-                      relationships, collections (ArrayList), and file handling.
-                    </p>
-                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                      <li>Java</li><li data-i18n="tag.oop">OOP</li><li data-i18n="tag.collections">Collections</li><li data-i18n="tag.fileio">File I/O</li>
-                    </ul>
-                  </div>
-                  <div class="project-links">
-                    <a href="https://github.com/aborezq/IT-Company" target="_blank" rel="noopener noreferrer" aria-label="Source code of IT Company on GitHub" data-i18n-attr="aria-label:aria.itCode" data-i18n="link.code">Code ↗</a>
-                  </div>
-                </li>
-
-                <li class="project-card reveal" data-category="systems">
-                  <span class="work-index" aria-hidden="true"></span>
-                  <div class="project-body">
-                    <h4 class="project-title" data-i18n="p6.title">Campus Network Design</h4>
-                    <p class="project-desc" data-i18n="p6.desc">
-                      Complete campus network in Cisco Packet Tracer: DHCP, RADIUS
-                      authentication, and WPA2-Enterprise wireless security.
-                    </p>
-                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                      <li>Packet Tracer</li><li>DHCP</li><li>RADIUS</li><li>WPA2-Enterprise</li>
-                    </ul>
-                  </div>
-                  <div class="project-links">
-                    <a href="https://github.com/aborezq/Networking" target="_blank" rel="noopener noreferrer" aria-label="Topology files of Campus Network Design on GitHub" data-i18n-attr="aria-label:aria.netFiles" data-i18n="link.topology">Topology ↗</a>
-                  </div>
-                </li>
-
-                <li class="project-card reveal" data-category="java">
-                  <span class="work-index" aria-hidden="true"></span>
-                  <div class="project-body">
-                    <h4 class="project-title" data-i18n="p7.title">Library System</h4>
-                    <p class="project-desc" data-i18n="p7.desc">
-                      Java library system built on my own generic stack, queue, linked list,
-                      and dynamic array (no built-in collections), with role-based access for
-                      students, employees, and librarians.
-                    </p>
-                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                      <li>Java</li><li data-i18n="tag.oop">OOP</li>
-                    </ul>
-                  </div>
-                  <div class="project-links">
-                    <a href="https://github.com/aborezq/Library_System" target="_blank" rel="noopener noreferrer" aria-label="Source code of Library System on GitHub" data-i18n-attr="aria-label:aria.libCode" data-i18n="link.code">Code ↗</a>
-                  </div>
-                </li>
-
-                <li class="project-card reveal" data-category="systems">
-                  <span class="work-index" aria-hidden="true"></span>
-                  <div class="project-body">
-                    <h4 class="project-title" data-i18n="p8.title">Control System</h4>
-                    <p class="project-desc" data-i18n="p8.desc">
-                      Control-system designs for classic automation scenarios:
-                      a traffic-signal controller and a water-pump controller.
-                    </p>
-                    <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
-                      <li data-i18n="tag.automation">Automation</li><li data-i18n="tag.control">Control Systems</li>
-                    </ul>
-                  </div>
-                  <div class="project-links">
-                    <a href="https://github.com/aborezq/Control-System" target="_blank" rel="noopener noreferrer" aria-label="Source code of Control System on GitHub" data-i18n-attr="aria-label:aria.ctlCode" data-i18n="link.code">Code ↗</a>
-                  </div>
-                </li>
-                </ol>
-              </details>
-            </li>
-
-          </ol>
-          <p class="projects-empty" id="projects-empty" role="status" aria-live="polite" hidden data-i18n="work.empty">No projects in this category yet.</p>
+              <li class="project-card reveal">
+                <span class="work-index" aria-hidden="true"></span>
+                <div class="project-body">
+                  <h4 class="project-title" data-i18n="p8.title">Control System</h4>
+                  <p class="project-desc" data-i18n="p8.desc">
+                    Control-system designs for classic automation scenarios:
+                    a traffic-signal controller and a water-pump controller.
+                  </p>
+                  <ul class="project-tags" aria-label="Technologies used" data-i18n-attr="aria-label:tags.aria">
+                    <li data-i18n="tag.automation">Automation</li><li data-i18n="tag.control">Control Systems</li>
+                  </ul>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/aborezq/Control-System" target="_blank" rel="noopener noreferrer" aria-label="Source code of Control System on GitHub" data-i18n-attr="aria-label:aria.ctlCode" data-i18n="link.code">Code ↗</a>
+                </div>
+              </li>
+            </ol>
+          </details>
         </div>
       </section>
 
@@ -834,7 +966,7 @@
                   <div>
                     <h4 data-i18n="sk1.t">Machine Learning &amp; Analytics</h4>
                     <p data-i18n="sk1.p">EDA, preprocessing, classifier comparison, interpretation, and research-driven evaluation.</p>
-                    <a href="#projects-grid" data-i18n="sk1.a">Shown in churn prediction and pattern-recognition work <span aria-hidden="true">↑</span></a>
+                    <a href="#work-bank-churn" data-i18n="sk1.a">Shown in churn prediction and pattern-recognition work <span aria-hidden="true">↑</span></a>
                   </div>
                 </li>
                 <li>
@@ -850,7 +982,7 @@
                   <div>
                     <h4 data-i18n="sk3.t">Mobile Product Delivery</h4>
                     <p data-i18n="sk3.p">Led the Nashrati team and built its Flutter app on Clean Architecture: offline-first sync, audio capture, Arabic and English, and 1,500+ automated tests.</p>
-                    <a href="#nashrati" data-i18n="sk3.a">Shown in Nashrati <span aria-hidden="true">↑</span></a>
+                    <a href="#work-nashrati" data-i18n="sk3.a">Shown in Nashrati <span aria-hidden="true">↑</span></a>
                   </div>
                 </li>
                 <li>
@@ -858,7 +990,7 @@
                   <div>
                     <h4 data-i18n="sk4.t">Web Product Delivery</h4>
                     <p data-i18n="sk4.p">Responsive, accessible interfaces built with semantic HTML, modern CSS, and vanilla JavaScript.</p>
-                    <a href="#projects-grid" data-i18n="sk4.a">Shown in Gaza Aid and this portfolio <span aria-hidden="true">↑</span></a>
+                    <a href="#work-gaza-aid" data-i18n="sk4.a">Shown in Gaza Aid and this portfolio <span aria-hidden="true">↑</span></a>
                   </div>
                 </li>
               </ol>
@@ -1312,6 +1444,43 @@
       </form>
     </div>
     <img id="lightbox-img" alt="" width="1000" height="772">
+  </dialog>
+
+  <!-- Project viewer: a card of the Work carousel opens here, full screen.
+       Native <dialog>; script.js §12 moves the project's case study into
+       #viewer-detail and builds the gallery from the card's pictures. -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <button class="viewer-close" id="viewer-close" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <span data-i18n="viewer.close">Close</span>
+      </button>
+      <p class="viewer-count" aria-hidden="true"><span class="works-now" id="viewer-now">01</span><span class="works-of">/</span><span id="viewer-total">09</span></p>
+      <p class="sr-only" id="viewer-status" aria-live="polite"></p>
+      <div class="viewer-nav">
+        <button class="round-btn" id="viewer-prev" type="button" aria-label="Previous project" data-i18n-attr="aria-label:work.prev">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="round-btn" id="viewer-next" type="button" aria-label="Next project" data-i18n-attr="aria-label:work.next">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="viewer-scroll" id="viewer-scroll">
+      <div class="viewer-body" id="viewer-body">
+        <div class="viewer-gallery">
+          <figure class="viewer-stage">
+            <p class="viewer-stage-head" aria-hidden="true"><span id="viewer-shot-name"></span><span id="viewer-shot-num"></span></p>
+            <div class="viewer-frame" id="viewer-frame"><div class="viewer-device"><img id="viewer-img" alt=""></div></div>
+            <figcaption class="viewer-caption" id="viewer-caption" aria-hidden="true"></figcaption>
+          </figure>
+          <div class="viewer-thumbs" id="viewer-thumbs" role="group" aria-label="Pictures of this project" data-i18n-attr="aria-label:viewer.shots"></div>
+        </div>
+        <div class="viewer-info" id="viewer-info">
+          <h2 class="viewer-title" id="viewer-title" tabindex="-1"></h2>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <script src="i18n.js" defer></script>

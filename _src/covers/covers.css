@@ -1,0 +1,113 @@
+/* Shared by the pictures in _src/covers/ (built by _src/covers.js): the site's
+   ground, type, grain and phone frame, from style.css, on a 1280 × 800 page.
+   A source in Arabic is opened with ?lang=ar (lang.js turns the page). */
+
+@font-face { font-family: "Anton"; font-weight: 400; src: url("../../assets/fonts/anton-latin.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400 700; src: url("../../assets/fonts/inter-latin.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("../../assets/fonts/instrument-serif-italic-latin.woff2") format("woff2"); }
+/* Arabic: Noto Kufi for display words (Anton has no Arabic), Aref Ruqaa in the
+   serif italic's role, Tajawal for small text, as on the page. */
+@font-face { font-family: "Noto Kufi Display"; font-weight: 100 900; src: url("../../assets/fonts/noto-kufi-arabic-800-arabic.woff2") format("woff2"); }
+@font-face { font-family: "Aref Ruqaa Accent"; font-style: italic; font-weight: 100 900; src: url("../../assets/fonts/aref-ruqaa-700-arabic.woff2") format("woff2"); }
+@font-face { font-family: "Aref Ruqaa Accent"; font-style: normal; font-weight: 100 900; src: url("../../assets/fonts/aref-ruqaa-700-arabic.woff2") format("woff2"); }
+@font-face { font-family: "Tajawal"; font-weight: 400; src: url("../../assets/fonts/tajawal-400-arabic.woff2") format("woff2"); }
+@font-face { font-family: "Tajawal"; font-weight: 500; src: url("../../assets/fonts/tajawal-500-arabic.woff2") format("woff2"); }
+@font-face { font-family: "Tajawal"; font-weight: 600 900; src: url("../../assets/fonts/tajawal-700-arabic.woff2") format("woff2"); }
+
+:root {
+  --bg: #0b0a08;
+  --surface: #171410;
+  --border: #27231c;
+  --text: #f1ece1;
+  --muted: #a39c8d;
+  --cream: #e8dcc0;   /* the cover word's color */
+  --gold: #d9b36a;    /* the site's accent */
+  --line: rgb(241 236 225 / 0.16);
+  --display: "Anton", "Noto Kufi Display", sans-serif;
+  --serif: "Instrument Serif", "Aref Ruqaa Accent", serif;
+  --body: "Inter", "Tajawal", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; }
+body {
+  position: relative;
+  isolation: isolate;
+  font-family: var(--body);
+  color: var(--text);
+  background:
+    radial-gradient(640px 460px at 50% 46%, rgb(217 179 106 / 0.15), transparent 70%),
+    radial-gradient(900px 600px at 18% 112%, rgb(217 179 106 / 0.05), transparent 70%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+
+/* Film grain, as on the page: white specks over the dark ground. */
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The site's small label: Inter caps, tracked, in gold. */
+.label {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.label.is-muted { color: var(--muted); }
+.rule { height: 1px; background: var(--line); }
+
+/* Anton, shouted — answered by a lower-case serif italic in gold. */
+.display {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.display em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--gold);
+}
+
+/* The phone frame of the page's Nashrati strip (.phone-frame in style.css). */
+.phone {
+  position: absolute;
+  width: 230px;
+  aspect-ratio: 395 / 812;
+  padding: 8px;
+  border-radius: 36px;
+  background: linear-gradient(150deg, #34343a, #0c0c0e 38%, #1d1d21);
+  box-shadow:
+    0 0 0 1px #000,
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 30px 60px rgb(0 0 0 / 0.45);
+}
+.phone .screen {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 29px;
+  background: #fff;
+}
+.phone .screen img { width: 100%; height: auto; }
+
+/* One source, two languages: lang.js sets <html lang>; each block marked
+   data-lang shows only in its own. Arabic is never letter-spaced. */
+html:not([lang="ar"]) [data-lang="ar"],
+html[lang="ar"] [data-lang="en"] { display: none !important; }
+html[lang="ar"] body,
+html[lang="ar"] body * { letter-spacing: normal !important; }

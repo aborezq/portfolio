@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Pattern Recognition Research's cover in the Work carousel (1280 × 800, no
+     words): the ranking inversion, in the site's own Lab chart, taken live by
+     _src/covers.js. One window, the same customers on both sides of a gold
+     divider: measured in raw units on the left, standardized on the right,
+     with the gold arrow between. Only the plot shows, cropped clear of every
+     axis label. -->
+<meta name="output" content="assets/covers/pattern-recognition.webp">
+<!-- Above the default 0.82, which smooths the film grain away. -->
+<meta name="quality" content="0.92">
+<title>Pattern Recognition Research cover</title>
+<link rel="stylesheet" href="covers.css">
+<script src="lang.js"></script>
+<style>
+  .win {
+    position: absolute;
+    left: 268px;
+    top: 100px;
+    width: 744px;
+    height: 600px;
+    overflow: hidden;
+    border: 1px solid rgb(241 236 225 / 0.12);
+    border-radius: 20px;
+    background: #100e0b;
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+  }
+  .side { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+  .side img { position: absolute; max-width: none; }
+  .divider { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--gold); box-shadow: 0 0 22px rgb(217 179 106 / 0.55); }
+  .arrow {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 6px rgb(11 10 8 / 0.35), 0 10px 30px rgb(0 0 0 / 0.5);
+  }
+  .arrow svg { width: 38px; height: 38px; }
+</style>
+</head>
+<body>
+  <div class="win">
+    <div class="side raw"><img data-capture="lab-raw" alt=""></div>
+    <div class="side std"><img data-capture="lab-std" alt=""></div>
+    <div class="divider"></div>
+    <div class="arrow"><svg viewBox="0 0 38 38" fill="none" stroke="#14120f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19h25M21 9l10 10-10 10"/></svg></div>
+  </div>
+  <script>
+    // The captures are the Lab's canvas at 2×. lab.js draws the plot inside a
+    // margin (PAD in CSS pixels: 46 left, 14 right, 16 top, 32 bottom) and puts
+    // the axis titles inside the plot: "↑ BALANCE ($)" in its top-left corner
+    // (to y 34), "AGE →" in its bottom-right (from x 607). The window shows
+    // the plot from x 47 to 581 and y 40 to 472: clear of both titles, and
+    // (for the Lab's seeded sample) between customers, so no dot is cut.
+    // Both pictures sit at the same place; the divider shows raw units to its
+    // left and the standardized chart to its right.
+    const win = document.querySelector(".win");
+    const split = 0.36;
+    const layout = () => {
+      const img = win.querySelector("img");
+      const w = img.naturalWidth / 2, h = img.naturalHeight / 2;
+      const crop = { x: 47, y: 40, right: w - 14 - 65.5, bottom: h - 32 + 8 };
+      const inner = { w: win.clientWidth, h: win.clientHeight };
+      const scale = Math.max(inner.w / (crop.right - crop.x), inner.h / (crop.bottom - crop.y));
+      const left = -crop.x * scale - ((crop.right - crop.x) * scale - inner.w) / 2;
+      const top = -crop.y * scale - ((crop.bottom - crop.y) * scale - inner.h) / 2;
+      const cut = Math.round(inner.w * split);
+      const sides = { raw: [0, cut], std: [cut, inner.w] };
+      for (const [name, [from, to]] of Object.entries(sides)) {
+        const side = win.querySelector(`.side.${name}`);
+        side.style.left = `${from}px`;
+        side.style.width = `${to - from}px`;
+        const pic = side.querySelector("img");
+        pic.style.width = `${w * scale}px`;
+        pic.style.left = `${left - from}px`;
+        pic.style.top = `${top}px`;
+      }
+      win.querySelector(".divider").style.left = `${cut}px`;
+      Object.assign(win.querySelector(".arrow").style, { left: `${cut}px`, top: `${inner.h / 2}px` });
+    };
+    const imgs = [...document.querySelectorAll("img[data-capture]")];
+    window.coverReady = Promise.all(imgs.map((img) => new Promise((resolve) => {
+      if (img.complete && img.naturalWidth) resolve();
+      else img.addEventListener("load", resolve, { once: true });
+    }))).then(layout);
+  </script>
+</body>
+</html>

@@ -4,9 +4,9 @@
 
    Contents
      0. Shared helpers and the two loops     9. Reveal on scroll
-     1. Language, theme                     10. Nashrati phone strip
+     1. Language, theme                     10. Work: the carousel
      2. Opening sequence                    11. Counters and the Gaza clock
-     3. Split headings, scrubbed text       12. Project filtering
+     3. Split headings, scrubbed text       12. Work: the project viewer
      4. Scroll-linked chrome and the cover  13. Certificate viewer and preview
      5. Marquees                            14. Contact form
      6. Pointer: ring, depth, light         15. Footer year
@@ -822,162 +822,328 @@ if (hasObserver) {
 }
 
 /* --------------------------------------------------------------------------
-   10. Nashrati phone strip — a native horizontal scroller (swipe and arrow
-       keys already work), plus mouse dragging with a little glide, two
-       buttons, a position bar, and the tall captures travelling inside their
-       frames as the page scrolls past.
+   10. Work: the carousel — the projects, a list in the markup, become a
+       curve of cards. Drag or swipe it, use the arrow keys or the buttons,
+       or click a card at the side to bring it round; the card in front opens
+       its project in the viewer (§12). It loops, and right to left it turns
+       the other way.
    -------------------------------------------------------------------------- */
-const phones = document.getElementById("phones");
-if (phones) {
-  const track = phones.querySelector(".phones-track");
-  const positionBar = document.getElementById("phones-progress");
-  const prevBtn = document.getElementById("phones-prev");
-  const nextBtn = document.getElementById("phones-next");
-  const shots = [...phones.querySelectorAll(".phone-screen img")];
-  // The pointer ring's label over the strip, in the page's language. The ring
-  // reads it on every pointerover, so rewriting it on a switch is enough.
-  const labelDrag = () => { phones.dataset.cursor = t("cursor.drag"); };
-  labelDrag();
-  langHooks.push(labelDrag);
+const works = document.getElementById("works");
+const pad2 = (n) => String(n).padStart(2, "0");
+const workItems = works
+  ? [...works.querySelectorAll(".work")].map((li, index) => ({
+      li,
+      index,
+      id: li.id,
+      link: li.querySelector(".work-open"),
+      cover: li.querySelector(".work-cover"),
+      win: li.querySelector(".work-window"),
+      name: li.querySelector(".work-name"),
+      detail: li.querySelector(".work-detail"),
+      info: li.querySelector(".work-info"),
+      accent: li.dataset.accent || "",
+    }))
+  : [];
+const workCount = workItems.length;
+const wrapWork = (i) => ((i % workCount) + workCount) % workCount;
+const workIndexOf = (id) => workItems.findIndex((item) => item.id === id);
+// Filled in below; the viewer (§12) brings cards round and finds them with it.
+const carousel = { jump: () => {}, focus: () => {}, current: () => 0 };
+let viewerIsOpen = () => false;
 
-  // How far each capture can travel: its height beyond the frame's.
-  const measureTravel = () => {
-    shots.forEach((img) => {
-      const travel = Math.max(0, img.offsetHeight - img.parentElement.clientHeight);
-      img.style.setProperty("--travel", `${travel}px`);
-    });
-  };
-  shots.forEach((img) => {
-    img.draggable = false;
-    if (!img.complete) img.addEventListener("load", measureTravel, { once: true });
-  });
-  if ("ResizeObserver" in window) new ResizeObserver(measureTravel).observe(phones);
-  measureTravel();
+if (works && workCount) {
+  const stage = document.getElementById("works-stage");
+  const track = document.getElementById("projects-grid");
+  const progress = document.getElementById("works-progress");
+  const nowEl = document.getElementById("works-now");
+  const status = document.getElementById("works-status");
+  // Right to left, the next card waits on the left.
+  const facing = () => (rootEl.dir === "rtl" ? -1 : 1);
 
-  // The app screens follow the site's language. Both sets are renders of the
-  // same screens; the launch screen is the same in either language, so it
-  // carries no data-shot. On a switch the new set is loaded first and swapped
-  // in together, so the strip never shows two languages at once.
-  const swappable = shots.filter((img) => img.dataset.shot);
-  const shotPath = (img, which) => `assets/nashrati/${which}/${img.dataset.shot}.webp`;
-  let screensLang = "en";
-  const showScreens = (which) => {
-    if (which === screensLang) return;
-    screensLang = which;
-    phones.classList.add("is-swapping");
-    const loads = swappable.map((img) => new Promise((resolve) => {
-      const next = new Image();
-      next.onload = next.onerror = () => resolve([img, next]);
-      next.src = shotPath(img, which);
-    }));
-    Promise.all(loads).then((pairs) => {
-      if (which !== screensLang) return; // a newer choice has taken over
-      pairs.forEach(([img, next]) => {
-        if (!next.naturalWidth) return; // keep what is there rather than a hole
-        img.width = next.naturalWidth;   // the hint the layout uses until it loads
-        img.height = next.naturalHeight;
-        img.src = shotPath(img, which); // already in the cache, so it shows at once
-      });
-      phones.classList.remove("is-swapping");
-      requestAnimationFrame(() => {
-        measureTravel();
-        queueScroll();
-      });
-    });
-  };
-  // An Arabic visit asks for the Arabic set straight away: the images are lazy,
-  // so the English ones have not been fetched yet.
-  if (lang === "ar") {
-    screensLang = "ar";
-    swappable.forEach((img) => {
-      img.src = shotPath(img, "ar");
-      if (img.dataset.shot === "draft") img.height = 2009;
-    });
-  }
-  langHooks.push((next) => {
-    showScreens(next);
-    phones.scrollLeft = 0; // the strip's start moves to the other side
-    syncBar();
-  });
+  works.classList.add("is-on");
+  document.getElementById("works-total").textContent = pad2(workCount);
+  progress.parentElement.style.setProperty("--n", workCount);
 
-  if (!prefersReducedMotion) {
-    scrollTasks.push((y, viewport) => {
-      const box = phones.getBoundingClientRect();
-      if (box.bottom < -100 || box.top > viewport + 100) return;
-      const progress = clamp((viewport * 0.85 - box.top) / (box.height * 0.9 + viewport * 0.35), 0, 1);
-      phones.style.setProperty("--sp", progress.toFixed(3));
-    });
-  }
-
-  // Right-to-left, scrollLeft runs from 0 down to negative numbers; its size
-  // is the distance travelled either way.
-  const syncBar = () => {
-    const total = phones.scrollWidth;
-    const view = phones.clientWidth;
-    if (!total) return;
-    const travelled = Math.abs(phones.scrollLeft);
-    positionBar.style.setProperty("--w", `${((view / total) * 100).toFixed(2)}%`);
-    positionBar.style.setProperty("--l", `${((travelled / total) * 100).toFixed(2)}%`);
-    const focused = document.activeElement;
-    prevBtn.disabled = travelled < 4;
-    nextBtn.disabled = travelled > total - view - 4;
-    // A button that disables itself under the keyboard drops focus to <body>.
-    // Hand it to the other button, or to the strip itself if both are off.
-    if (focused === nextBtn && nextBtn.disabled) (prevBtn.disabled ? phones : prevBtn).focus();
-    else if (focused === prevBtn && prevBtn.disabled) (nextBtn.disabled ? phones : nextBtn).focus();
-  };
-  phones.addEventListener("scroll", syncBar, { passive: true });
-  window.addEventListener("resize", syncBar);
-  syncBar();
-
-  const stepBy = (direction) => {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const stride = track.firstElementChild.offsetWidth + gap;
-    const forward = rootEl.dir === "rtl" ? -1 : 1;
-    phones.scrollBy({
-      left: direction * forward * stride * (window.innerWidth > 900 ? 2 : 1),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  };
-  prevBtn.addEventListener("click", () => stepBy(-1));
-  nextBtn.addEventListener("click", () => stepBy(1));
-
-  // Mouse drag. Touch already scrolls natively, so only the mouse is handled.
+  let pos = 0;        // where the curve stands, in cards (fractional mid-turn)
+  let target = 0;     // where it is heading
+  let front = -1;     // the card in front
+  let cardWidth = 300;
+  let spacing = 260;  // pixels between the front card's centre and the next
   let drag = null;
-  let gliding = 0;
-  phones.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    cancelAnimationFrame(gliding);
-    drag = { startX: e.clientX, startLeft: phones.scrollLeft, lastX: e.clientX, lastTime: e.timeStamp, speed: 0 };
-    phones.setPointerCapture(e.pointerId);
-    phones.classList.add("is-dragging");
-  });
-  phones.addEventListener("pointermove", (e) => {
-    if (!drag) return;
-    phones.scrollLeft = drag.startLeft - (e.clientX - drag.startX);
-    const dt = Math.max(1, e.timeStamp - drag.lastTime);
-    drag.speed = lerp(drag.speed, (e.clientX - drag.lastX) / dt, 0.5);
-    drag.lastX = e.clientX;
-    drag.lastTime = e.timeStamp;
-  });
-  const release = () => {
-    if (!drag) return;
-    let speed = prefersReducedMotion ? 0 : -drag.speed * 16;
-    drag = null;
-    // Keep snapping off while it glides, or each step would be pulled back.
-    const glide = () => {
-      if (Math.abs(speed) < 0.5) {
-        phones.classList.remove("is-dragging");
-        return;
+
+  const markFront = (index) => {
+    if (index === front) return;
+    front = index;
+    workItems.forEach((item) => {
+      const on = item.index === index;
+      item.li.classList.toggle("is-current", on);
+      // One stop for Tab; the arrow keys move between the cards.
+      item.link.tabIndex = on ? 0 : -1;
+      if (on) item.li.dataset.cursor = t("cursor.open");
+      else delete item.li.dataset.cursor;
+    });
+    nowEl.textContent = pad2(index + 1);
+  };
+
+  // Each card's place on the curve: in front it faces the reader; to the
+  // sides it steps back and turns in, its outer edge nearer, and past the
+  // second card it fades out (it is still there for a screen reader).
+  const render = () => {
+    const side = facing();
+    workItems.forEach(({ li, index }) => {
+      let offset = wrapWork(index - pos);
+      if (offset > workCount / 2) offset -= workCount;
+      const away = Math.abs(offset);
+      const toward = Math.sign(offset) * side; // -1 left, 1 right
+      const x = toward * spacing * (away <= 1 ? away : 1 + (away - 1) * 0.8);
+      const z = -Math.min(away, 3) * cardWidth * 0.42;
+      const turn = -toward * Math.min(away, 1.35) * 26;
+      const opacity = clamp(2.65 - away, 0, 1);
+      li.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${turn.toFixed(2)}deg)`;
+      li.style.opacity = opacity.toFixed(3);
+      li.style.zIndex = String(100 - Math.round(away * 10));
+      li.style.pointerEvents = opacity < 0.2 ? "none" : "";
+      li.style.setProperty("--shade", (Math.min(away, 1.6) * 0.32).toFixed(3));
+    });
+    progress.parentElement.style.setProperty("--p", (Math.min(wrapWork(pos), workCount - 1) / (workCount - 1)).toFixed(4));
+    markFront(wrapWork(Math.round(pos)));
+  };
+
+  // Every card as tall as the tallest, and the stage as tall as they are.
+  const measure = () => {
+    works.style.removeProperty("--card-h");
+    cardWidth = workItems[0].li.offsetWidth || cardWidth;
+    spacing = cardWidth * (window.innerWidth <= 700 ? 1 : 1.08);
+    const tallest = Math.max(...workItems.map(({ li }) => li.firstElementChild.offsetHeight));
+    const top = parseFloat(getComputedStyle(workItems[0].li).top) || 0;
+    works.style.setProperty("--card-h", `${tallest}px`);
+    works.style.setProperty("--stage-h", `${Math.ceil(tallest + top * 2 + 24)}px`);
+    render();
+  };
+
+  // The turn eases toward its target, and rests once it is there.
+  frameTasks.add((elapsed) => {
+    if (drag?.moving) return false; // the pointer is placing it
+    const gap = target - pos;
+    if (Math.abs(gap) < 0.0005) {
+      if (pos !== target) {
+        // Settled: fold the count back into one turn of the loop.
+        pos = target = wrapWork(Math.round(target));
+        render();
       }
-      phones.scrollLeft += speed;
-      speed *= 0.93;
-      gliding = requestAnimationFrame(glide);
-    };
+      return false;
+    }
+    pos += gap * (1 - Math.exp(-elapsed / 90));
+    render();
+    return true;
+  });
+  const glide = () => {
+    if (prefersReducedMotion) {
+      pos = target = wrapWork(Math.round(target));
+      render();
+    } else wake();
+  };
+
+  // By a number of cards, or to one (the short way round).
+  const go = (step) => {
+    target = Math.round(target) + step;
     glide();
   };
-  phones.addEventListener("pointerup", release);
-  phones.addEventListener("pointercancel", release);
+  const goTo = (index) => {
+    let step = wrapWork(index - Math.round(target));
+    if (step > workCount / 2) step -= workCount;
+    go(step);
+  };
+  const announce = () => {
+    const index = wrapWork(Math.round(target));
+    status.textContent = t("work.status", {
+      n: index + 1,
+      total: workCount,
+      name: workItems[index].name.textContent.replace(/\s+/g, " ").trim(),
+    });
+  };
+  const focusFront = () => {
+    const index = wrapWork(Math.round(target));
+    markFront(index);
+    workItems[index].link.focus({ preventScroll: true });
+  };
+
+  Object.assign(carousel, {
+    jump(index) {
+      pos = target = index;
+      render();
+    },
+    focus(index) {
+      markFront(index);
+      workItems[index].link.focus({ preventScroll: true });
+    },
+    current: () => wrapWork(Math.round(target)),
+  });
+
+  document.getElementById("works-prev").addEventListener("click", () => { go(-1); announce(); });
+  document.getElementById("works-next").addEventListener("click", () => { go(1); announce(); });
+
+  // A card at the side comes round; the one in front opens. From the keyboard
+  // or a screen reader (a click without a pointer) any card opens at once.
+  workItems.forEach((item) => {
+    item.link.setAttribute("aria-haspopup", "dialog");
+    item.cover.draggable = false;
+    item.link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // a new tab opens it there (§12)
+      e.preventDefault();
+      if (e.detail === 0 || wrapWork(Math.round(target)) === item.index) {
+        if (wrapWork(Math.round(target)) !== item.index) carousel.jump(item.index);
+        openViewer(item.index);
+      } else goTo(item.index);
+    });
+  });
+
+  // Arrow keys follow the screen: right is the card on the right.
+  track.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") go(e.key === "ArrowRight" ? facing() : -facing());
+    else if (e.key === "Home") goTo(0);
+    else if (e.key === "End") goTo(workCount - 1);
+    else return;
+    e.preventDefault();
+    focusFront();
+  });
+  // The keyboard or a screen reader can land on a card at the side: bring it
+  // round. (A click focuses a card too, but the click itself decides.)
+  track.addEventListener("focusin", (e) => {
+    let fromKeys = true;
+    try {
+      fromKeys = e.target.matches(":focus-visible");
+    } catch { /* no :focus-visible: assume the keyboard */ }
+    if (!fromKeys) return;
+    const li = e.target.closest(".work");
+    const index = li ? workItems.findIndex((item) => item.li === li) : -1;
+    if (index >= 0 && index !== wrapWork(Math.round(target))) goTo(index);
+  });
+
+  // Dragging, with a fling. Touch scrolls the page up and down as ever
+  // (touch-action: pan-y); only a sideways move turns the curve. The cards
+  // are links, which a mouse would otherwise pick up and drag away.
+  let swallowClick = false;
+  stage.addEventListener("dragstart", (e) => e.preventDefault());
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !e.isPrimary || viewerIsOpen()) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: pos, lastX: e.clientX, lastTime: e.timeStamp, speed: 0, moving: false };
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moving) {
+      if (Math.abs(dx) < 8) return;
+      if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) {
+        drag = null; // a scroll, not a turn
+        return;
+      }
+      drag.moving = true;
+      drag.from = pos;
+      drag.x = e.clientX;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add("is-dragging");
+    }
+    pos = target = drag.from - ((e.clientX - drag.x) / spacing) * facing();
+    const dt = Math.max(1, e.timeStamp - drag.lastTime);
+    drag.speed = lerp(drag.speed, (-(e.clientX - drag.lastX) / spacing) * facing() / dt, 0.4);
+    drag.lastX = e.clientX;
+    drag.lastTime = e.timeStamp;
+    render();
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { moving, speed, lastTime } = drag;
+    drag = null;
+    if (!moving) return; // a tap: the click that follows does the work
+    stage.classList.remove("is-dragging");
+    swallowClick = true;
+    setTimeout(() => { swallowClick = false; }, 0);
+    // A pointer that stopped before letting go throws nothing.
+    const thrown = e.type === "pointerup" && !prefersReducedMotion && e.timeStamp - lastTime < 90;
+    const fling = thrown ? clamp(speed * 220, -2.4, 2.4) : 0;
+    target = Math.round(pos + fling);
+    glide();
+  };
+  stage.addEventListener("pointerup", release);
+  stage.addEventListener("pointercancel", release);
+  // Only the stage's own capture: a finger is captured to the card it touched
+  // at first, and the card losing it to the stage bubbles up here as well.
+  stage.addEventListener("lostpointercapture", (e) => {
+    if (e.target === stage) release(e);
+  });
+  // The click at the end of a drag is not a choice.
+  stage.addEventListener("click", (e) => {
+    if (!swallowClick) return;
+    e.preventDefault();
+    e.stopPropagation();
+    swallowClick = false;
+  }, true);
+
+  // A sideways swipe on a trackpad turns it too, and settles on a card.
+  let wheelRest = 0;
+  let wheelSum = 0;
+  stage.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? spacing : 1;
+    const by = ((e.deltaX * unit) / spacing) * facing();
+    clearTimeout(wheelRest);
+    if (prefersReducedMotion) {
+      // No glide to follow the fingers: half a card's worth of swipe steps
+      // one card, once a swipe.
+      if (wheelSum !== null) {
+        wheelSum += by;
+        if (Math.abs(wheelSum) >= 0.5) {
+          go(Math.sign(wheelSum));
+          wheelSum = null;
+        }
+      }
+      wheelRest = setTimeout(() => { wheelSum = 0; }, 160);
+      return;
+    }
+    target += by;
+    glide();
+    wheelRest = setTimeout(() => {
+      target = Math.round(target);
+      glide();
+    }, 160);
+  }, { passive: false });
+
+  // The pointer ring: "Drag" over the curve, "Open" over the card in front.
+  const labelCursor = () => {
+    stage.dataset.cursor = t("cursor.drag");
+    if (front >= 0) workItems[front].li.dataset.cursor = t("cursor.open");
+  };
+  labelCursor();
+  langHooks.push(() => {
+    labelCursor();
+    measure(); // the other language's titles wrap differently, and it turns the other way
+  });
+
+  // The covers are lazy, but the curve must not show an empty window as a
+  // card comes round: fetch them all once the section is near.
+  if (hasObserver) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      workItems.forEach(({ cover }) => { cover.loading = "eager"; });
+    }, { rootMargin: "800px 0px" }).observe(works);
+  }
+
+  // Sizes follow the window, and the titles' wrapping follows the fonts.
+  let resizeQueued = false;
+  window.addEventListener("resize", () => {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => {
+      resizeQueued = false;
+      measure();
+    });
+  });
+  document.fonts?.ready.then(measure);
+  measure();
 }
 
 /* --------------------------------------------------------------------------
@@ -1038,40 +1204,466 @@ if (clocks.length) {
 }
 
 /* --------------------------------------------------------------------------
-   12. Project filtering
+   12. Work: the project viewer — the card in front opens its project full
+       screen. On the way in the project's color washes over the page from
+       the card and settles into the viewer's ground, while the card's
+       picture flies into the gallery; on the way out it all runs back into
+       the card. The case study is moved in from the list and back again, so
+       it stays the page's one translated copy; the gallery is the card's
+       cover and the pictures under .work-shots. The address follows the
+       project (#work-…), so Back closes the viewer and a link opens it.
    -------------------------------------------------------------------------- */
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
-const emptyNote = document.getElementById("projects-empty");
-const coursework = document.getElementById("coursework");
+const viewer = document.getElementById("viewer");
+let openViewer = () => {};
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => {
-      b.classList.toggle("is-active", b === btn);
-      b.setAttribute("aria-pressed", String(b === btn));
+if (viewer && workCount && typeof viewer.showModal === "function") {
+  const byId = (id) => document.getElementById(id);
+  const bar = viewer.querySelector(".viewer-bar");
+  const body = byId("viewer-body");
+  const scroller = byId("viewer-scroll");
+  const infoBox = byId("viewer-info");
+  const title = byId("viewer-title");
+  const frame = byId("viewer-frame");
+  const stageImg = byId("viewer-img");
+  const shotName = byId("viewer-shot-name");
+  const shotNum = byId("viewer-shot-num");
+  const caption = byId("viewer-caption");
+  const thumbs = byId("viewer-thumbs");
+  const nowEl = byId("viewer-now");
+  byId("viewer-total").textContent = pad2(workCount);
+
+  const EXPO = "cubic-bezier(0.16, 1, 0.3, 1)";
+  const SWING = "cubic-bezier(0.65, 0, 0.35, 1)";
+  const animated = !prefersReducedMotion && typeof viewer.animate === "function";
+  const facing = () => (rootEl.dir === "rtl" ? -1 : 1);
+  const plain = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
+
+  let active = -1;     // the project shown; -1 while closed
+  let shots = [];      // its pictures
+  let shown = 0;       // the one on the stage
+  let busy = false;    // a transition is running
+  let closing = false;
+  let landing = null; // a place on the page to go to once it has closed
+  // Prev and Next change the project without moving focus: say which.
+  const viewerStatus = byId("viewer-status");
+  const say = (index) => {
+    viewerStatus.textContent = t("work.status", {
+      n: index + 1,
+      total: workCount,
+      name: workItems[index].name.textContent.replace(/\s+/g, " ").trim(),
     });
+  };
+  let pushed = false;  // the viewer added the history entry it is on
+  let visit = 0;       // counts openings and closings, to spot a stale step
+  viewerIsOpen = () => active >= 0;
 
-    const filter = btn.dataset.filter;
-    let visible = 0;
-    projectCards.forEach((card) => {
-      const match = filter === "all" || (card.dataset.category ?? "").split(" ").includes(filter);
-      card.classList.toggle("is-hidden", !match);
-      // A row filtered back in may never have been scrolled to.
-      if (match) card.classList.add("is-visible");
-      if (match) visible++;
+  // The project's pictures: the card's cover, then the ones under .work-shots,
+  // each as the page shows it now (the language's src and alt).
+  const shotsOf = (item) => {
+    const list = [{
+      src: item.cover.getAttribute("src"),
+      alt: item.cover.alt,
+      name: item.cover.dataset.caption || "",
+      phone: false,
+    }];
+    item.detail.querySelectorAll(".work-shots figure").forEach((figure) => {
+      const img = figure.querySelector("img");
+      list.push({
+        src: img.getAttribute("src"),
+        alt: img.alt,
+        name: plain(figure.querySelector("figcaption")),
+        phone: figure.closest(".work-shots").dataset.frame === "phone",
+      });
     });
-    emptyNote.hidden = visible > 0;
+    return list;
+  };
 
-    // Earlier coursework is folded at the end of the list: a filter that
-    // matches a project in it opens it, one that matches none hides the fold.
-    if (coursework) {
-      const shown = coursework.querySelector(".project-card:not(.is-hidden)");
-      coursework.closest(".work-more-item").classList.toggle("is-hidden", !shown);
-      if (shown && filter !== "all") coursework.open = true;
+  const showShot = (index, instant = false) => {
+    shown = clamp(index, 0, shots.length - 1);
+    const shot = shots[shown];
+    shotName.textContent = `${plain(workItems[active].name)} · ${shot.name}`;
+    shotNum.textContent = shots.length > 1 ? `${pad2(shown + 1)} / ${pad2(shots.length)}` : "";
+    caption.textContent = shot.alt;
+    [...thumbs.children].forEach((button, i) => button.setAttribute("aria-current", String(i === shown)));
+    const place = () => {
+      frame.classList.toggle("is-phone", shot.phone);
+      stageImg.alt = shot.alt;
+      stageImg.src = shot.src;
+      stageImg.classList.remove("is-loading");
+    };
+    if (instant) {
+      place();
+      return;
+    }
+    // The next picture is decoded first, then swapped in under a short fade.
+    stageImg.classList.add("is-loading");
+    const next = new Image();
+    next.src = shot.src;
+    const ready = typeof next.decode === "function" ? next.decode().catch(() => {}) : Promise.resolve();
+    Promise.all([ready, new Promise((resolve) => setTimeout(resolve, 160))]).then(() => {
+      if (shots[shown] === shot) place();
+    });
+  };
+
+  const buildThumbs = () => {
+    thumbs.replaceChildren(...(shots.length > 1 ? shots : []).map((shot, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = shot.phone ? "viewer-thumb is-phone" : "viewer-thumb";
+      const img = new Image();
+      img.alt = "";
+      img.decoding = "async";
+      img.src = shot.src;
+      const label = document.createElement("span");
+      label.textContent = shot.name;
+      button.append(img, label);
+      button.addEventListener("click", () => {
+        showShot(index);
+        button.scrollIntoView({ block: "nearest", inline: "nearest" });
+      });
+      return button;
+    }));
+  };
+
+  // The case study goes back where it came from, without the viewer's title.
+  const putBack = () => {
+    if (active < 0) return;
+    infoBox.prepend(title);
+    workItems[active].detail.prepend(workItems[active].info);
+  };
+
+  const fill = (index) => {
+    putBack();
+    const item = workItems[index];
+    active = index;
+    title.innerHTML = item.name.innerHTML;
+    infoBox.append(item.info);
+    const label = item.info.querySelector(".project-label");
+    if (label) label.after(title);
+    else item.info.prepend(title);
+    shots = shotsOf(item);
+    buildThumbs();
+    showShot(0, true);
+    nowEl.textContent = pad2(index + 1);
+    viewer.style.setProperty("--wash", item.accent || "var(--accent-strong)");
+    scroller.scrollTop = 0;
+  };
+
+  const addressOf = (index) => {
+    const url = new URL(window.location.href);
+    url.hash = index >= 0 ? workItems[index].id : "";
+    return url.href.replace(/#$/, "");
+  };
+
+  // The layers of a transition, inside the dialog: the wash and the veil
+  // under the viewer's content, the flying picture over it.
+  const layers = (item, box) => {
+    const fx = document.createElement("div");
+    fx.className = "viewer-fx";
+    fx.setAttribute("aria-hidden", "true");
+    const wash = document.createElement("i");
+    wash.className = "viewer-wash";
+    const veil = document.createElement("i");
+    veil.className = "viewer-veil";
+    fx.append(wash, veil);
+    const portal = document.createElement("div");
+    portal.className = "viewer-portal";
+    portal.setAttribute("aria-hidden", "true");
+    const picture = new Image();
+    picture.alt = "";
+    picture.src = item.cover.currentSrc || item.cover.src;
+    portal.append(picture);
+    portal.style.left = `${box.left}px`;
+    portal.style.top = `${box.top}px`;
+    portal.style.width = `${box.width}px`;
+    portal.style.height = `${box.height}px`;
+    viewer.prepend(fx);
+    viewer.append(portal);
+    return { fx, wash, veil, portal };
+  };
+  const clearLayers = () => viewer.querySelectorAll(".viewer-fx, .viewer-portal").forEach((el) => el.remove());
+  const circleAt = (box) => {
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    return { x: x.toFixed(1), y: y.toFixed(1), at: `${x.toFixed(1)}px ${y.toFixed(1)}px`, r: r.toFixed(1) };
+  };
+  const settle = (animations) => Promise.all(animations.map((a) => a.finished.catch(() => {})));
+
+  // The way in: the card's window grows into the gallery's stage.
+  const enter = async (item, from) => {
+    busy = true;
+    const mine = visit;
+    viewer.classList.add("is-animating");
+    const to = frame.getBoundingClientRect();
+    const { wash, veil, portal } = layers(item, to);
+    const circle = circleAt(from);
+    wash.style.setProperty("--wx", `${circle.x}px`);
+    wash.style.setProperty("--wy", `${circle.y}px`);
+    const scale = from.width / to.width;
+    frame.style.visibility = "hidden";
+    const run = [
+      wash.animate({ clipPath: [`circle(0px at ${circle.at})`, `circle(${circle.r}px at ${circle.at})`] },
+        { duration: 720, easing: SWING, fill: "both" }),
+      veil.animate({ opacity: [0, 1] }, { duration: 560, delay: 420, easing: "ease-out", fill: "both" }),
+      portal.animate({
+        transform: [`translate(${(from.left - to.left).toFixed(1)}px, ${(from.top - to.top).toFixed(1)}px) scale(${scale.toFixed(4)})`, "none"],
+        borderRadius: [`${(12 / scale).toFixed(1)}px`, "12px"],
+      }, { duration: 980, delay: 40, easing: EXPO, fill: "both" }),
+      bar.animate({ opacity: [0, 1], transform: ["translateY(-0.75rem)", "none"] },
+        { duration: 600, delay: 560, easing: EXPO, fill: "both" }),
+      body.animate({ opacity: [0, 1], transform: ["translateY(1.5rem)", "none"] },
+        { duration: 800, delay: 600, easing: EXPO, fill: "both" }),
+    ];
+    await settle(run);
+    if (mine !== visit) return; // closed on the way in; "close" tidied up
+    frame.style.visibility = "";
+    clearLayers();
+    viewer.classList.remove("is-animating");
+    run.forEach((a) => a.cancel());
+    busy = false;
+  };
+
+  // The way out: everything runs back into the card it came from.
+  const leave = async (item) => {
+    busy = true;
+    const from = frame.getBoundingClientRect();
+    const to = item.win.getBoundingClientRect();
+    const { wash, veil, portal } = layers(item, from);
+    viewer.classList.add("is-animating");
+    const circle = circleAt(to);
+    wash.style.setProperty("--wx", `${circle.x}px`);
+    wash.style.setProperty("--wy", `${circle.y}px`);
+    const scale = to.width / from.width;
+    const run = [
+      bar.animate({ opacity: [1, 0] }, { duration: 200, easing: "ease-in", fill: "both" }),
+      body.animate({ opacity: [1, 0], transform: ["none", "translateY(1rem)"] }, { duration: 260, easing: "ease-in", fill: "both" }),
+      veil.animate({ opacity: [1, 0] }, { duration: 380, delay: 140, easing: "ease-in", fill: "both" }),
+      wash.animate({ clipPath: [`circle(${circle.r}px at ${circle.at})`, `circle(0px at ${circle.at})`] },
+        { duration: 620, delay: 260, easing: SWING, fill: "both" }),
+      portal.animate({
+        transform: ["none", `translate(${(to.left - from.left).toFixed(1)}px, ${(to.top - from.top).toFixed(1)}px) scale(${scale.toFixed(4)})`],
+        borderRadius: ["12px", `${(12 / scale).toFixed(1)}px`],
+      }, { duration: 820, delay: 60, easing: EXPO, fill: "both" }),
+    ];
+    await settle(run);
+    busy = false;
+  };
+
+  // Next or previous project, without leaving the viewer: the old one slides
+  // away, a breath of the new one's color, and it slides in.
+  const switchTo = async (index, step) => {
+    if (busy || index === active) return;
+    busy = true;
+    const mine = visit;
+    const shift = `${(2.5 * step * facing()).toFixed(2)}rem`;
+    const away = animated
+      ? body.animate({ opacity: [1, 0], transform: ["none", `translateX(calc(${shift} * -1))`] },
+        { duration: 220, easing: "ease-in", fill: "both" })
+      : null;
+    if (away) await settle([away]);
+    if (mine !== visit) return; // closed meanwhile (Back)
+    fill(index);
+    say(index);
+    // Moving the title out and back drops focus that was on it (or in the
+    // case study) to <body>: give it to the new title.
+    if (!viewer.contains(document.activeElement)) title.focus({ preventScroll: true });
+    // Forward, after Back, must reopen this project rather than the first.
+    history.replaceState(pushed ? { viewer: workItems[index].id } : history.state, "", addressOf(index));
+    if (animated) {
+      const fx = document.createElement("div");
+      fx.className = "viewer-fx";
+      fx.setAttribute("aria-hidden", "true");
+      const wash = document.createElement("i");
+      wash.className = "viewer-wash";
+      fx.append(wash);
+      viewer.prepend(fx);
+      const run = [
+        wash.animate({ opacity: [0, 0.22, 0] }, { duration: 900, easing: "ease-out", fill: "both" }),
+        body.animate({ opacity: [0, 1], transform: [`translateX(${shift})`, "none"] }, { duration: 700, easing: EXPO, fill: "both" }),
+      ];
+      away.cancel(); // the slide in governs from here
+      await settle(run);
+      if (mine !== visit) return;
+      fx.remove();
+      run.forEach((a) => a.cancel());
+    }
+    busy = false;
+  };
+
+  openViewer = (index, { push = true, animate = true } = {}) => {
+    if (busy || closing || index < 0) return;
+    if (active >= 0) {
+      switchTo(index, 1);
+      return;
+    }
+    const item = workItems[index];
+    const from = item.win.getBoundingClientRect();
+    visit += 1;
+    fill(index);
+    viewer.showModal();
+    // The page behind stays put, as under the certificate viewer (§13).
+    rootEl.classList.toggle("viewer-gutter", window.innerWidth > rootEl.clientWidth);
+    rootEl.classList.add("viewer-open");
+    if (push) {
+      history.pushState({ viewer: item.id }, "", addressOf(index));
+      pushed = true;
+    }
+    title.focus({ preventScroll: true });
+    const onScreen = from.width > 0 && from.bottom > 0 && from.top < window.innerHeight;
+    if (animate && animated && onScreen) enter(item, from);
+  };
+
+  // Closing ends in the dialog's "close" event, whatever closed it. Mid-way
+  // through a transition only Back closes it, at once: the address has
+  // already moved on.
+  const closeViewer = async ({ fromHistory = false, then = null, place = null } = {}) => {
+    if (active < 0 || closing) return;
+    if (busy && !fromHistory) return;
+    closing = true;
+    landing = place;
+    const index = active;
+    carousel.jump(index); // the card it came from is in front again
+    if (then) {
+      // Leaving for a place on the page: this entry becomes that place.
+      history.replaceState(null, "", then);
+      pushed = false;
+    } else if (pushed && !fromHistory) {
+      pushed = false;
+      history.back();
+    } else if (!fromHistory) {
+      history.replaceState(null, "", addressOf(-1));
+    }
+    if (animated && !then && !busy) await leave(workItems[index]);
+    viewer.close();
+  };
+
+  viewer.addEventListener("close", () => {
+    // Whatever was mid-flight, or held at its end, lets go.
+    [bar, body].forEach((el) => el.getAnimations?.().forEach((a) => a.cancel()));
+    clearLayers();
+    viewer.classList.remove("is-animating");
+    frame.style.visibility = "";
+    rootEl.classList.remove("viewer-open", "viewer-gutter");
+    visit += 1;
+    if (active >= 0) {
+      const index = active;
+      putBack();
+      active = -1;
+      shots = [];
+      thumbs.replaceChildren();
+      stageImg.removeAttribute("src");
+      carousel.jump(index);
+      if (!landing) carousel.focus(index);
+    }
+    if (!closing) {
+      // The browser closed it on its own (Escape twice while it opened):
+      // the address still names the project.
+      if (pushed) history.back();
+      else if (fromAddress() >= 0) history.replaceState(null, "", addressOf(-1));
+    }
+    viewerStatus.textContent = "";
+    if (landing) {
+      // Focus goes where the link pointed, not back to the card.
+      const place = landing;
+      const spot = place.querySelector("h2") ?? place;
+      landing = null;
+      if (!spot.hasAttribute("tabindex")) spot.setAttribute("tabindex", "-1");
+      spot.focus({ preventScroll: true });
+      place.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+    pushed = false;
+    closing = false;
+    busy = false;
+  });
+
+  // Escape runs the way out too (and does nothing mid-transition).
+  viewer.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    closeViewer();
+  });
+  byId("viewer-close").addEventListener("click", () => closeViewer());
+  const step = (by) => switchTo(wrapWork(active + by), by);
+  byId("viewer-prev").addEventListener("click", () => step(-1));
+  byId("viewer-next").addEventListener("click", () => step(1));
+
+  // Left and right follow the screen: between the pictures when a picture's
+  // button has focus, otherwise between the projects.
+  viewer.addEventListener("keydown", (e) => {
+    if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const by = (e.key === "ArrowRight" ? 1 : -1) * facing();
+    const thumb = e.target instanceof Element ? e.target.closest(".viewer-thumb") : null;
+    e.preventDefault();
+    if (thumb) {
+      const index = clamp(shown + by, 0, shots.length - 1);
+      showShot(index);
+      thumbs.children[index]?.focus();
+      thumbs.children[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    } else step(by);
+  });
+
+  // A link to a place on the page (the Lab) closes the viewer and goes there.
+  infoBox.addEventListener("click", (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const place = document.querySelector(link.getAttribute("href"));
+    if (!place) return;
+    e.preventDefault();
+    const url = new URL(window.location.href);
+    url.hash = link.getAttribute("href");
+    closeViewer({ then: url.href, place });
+  });
+
+  // Back closes it; Forward opens it again.
+  window.addEventListener("popstate", (e) => {
+    const id = e.state?.viewer;
+    if (active >= 0 && !id) closeViewer({ fromHistory: true });
+    else if (active < 0 && id && workIndexOf(id) >= 0) {
+      carousel.jump(workIndexOf(id));
+      openViewer(workIndexOf(id), { push: false });
+      pushed = true;
     }
   });
-});
+
+  // A link to a project anywhere else on the page (the Skills section) brings
+  // its card round and opens it.
+  document.addEventListener("click", (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#work-"]') : null;
+    if (!link || link.closest(".works") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const index = workIndexOf(link.getAttribute("href").slice(1));
+    if (index < 0) return;
+    e.preventDefault();
+    works.scrollIntoView({ block: "center", behavior: "instant" });
+    carousel.jump(index);
+    openViewer(index);
+  });
+
+  // An address with a project in it (#work-…) opens that project — once the
+  // opening sequence, if it is playing, has made way.
+  const fromAddress = () => workIndexOf(decodeURIComponent(window.location.hash.slice(1)));
+  const openFromAddress = () => {
+    const index = fromAddress();
+    if (index < 0 || active >= 0) return;
+    carousel.jump(index);
+    openViewer(index, { push: false, animate: false });
+  };
+  window.addEventListener("hashchange", openFromAddress);
+  if (fromAddress() >= 0) {
+    if (rootEl.classList.contains("intro-pending")) {
+      const watch = new MutationObserver(() => {
+        if (rootEl.classList.contains("intro-pending")) return;
+        watch.disconnect();
+        setTimeout(openFromAddress, 700);
+      });
+      watch.observe(rootEl, { attributes: true, attributeFilter: ["class"] });
+    } else if (document.readyState === "complete") openFromAddress();
+    else {
+      // The browser's own jump to the address's #work-… takes focus away as
+      // the page finishes loading, so the viewer opens once that is over.
+      window.addEventListener("load", () => requestAnimationFrame(() => requestAnimationFrame(openFromAddress)), { once: true });
+    }
+  }
+}
 
 /* --------------------------------------------------------------------------
    13. Certificate viewer and preview

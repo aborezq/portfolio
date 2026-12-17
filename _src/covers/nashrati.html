@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Nashrati's cover in the Work carousel (1280 × 800), in English and Arabic,
+     eDawam's twin: the live recorder rises in front of the app's name, with
+     the reports feed and the AI draft behind it. The screens are the app's own
+     renders (assets/nashrati/<lang>/). -->
+<meta name="output" content="assets/nashrati/cover-{lang}.webp" data-langs="en ar">
+<!-- Above the default 0.82, which smooths the film grain away. -->
+<meta name="quality" content="0.92">
+<title>Nashrati cover</title>
+<link rel="stylesheet" href="covers.css">
+<script src="lang.js"></script>
+<style>
+  /* «نشرتي» as the site sets it: Tajawal ExtraBold (style.css, "Tajawal Wordmark"). */
+  @font-face { font-family: "Tajawal Wordmark"; font-weight: 800; src: url("../../assets/fonts/tajawal-wordmark-arabic.woff2") format("woff2"); }
+
+  /* A cool light behind the recorder, the app's blue under the site's gold. */
+  body {
+    background:
+      radial-gradient(460px 380px at 50% 50%, rgb(75 120 240 / 0.08), transparent 70%),
+      radial-gradient(820px 560px at 50% 42%, rgb(217 179 106 / 0.12), transparent 70%),
+      radial-gradient(900px 600px at 18% 112%, rgb(217 179 106 / 0.05), transparent 70%),
+      var(--bg);
+  }
+
+  .top {
+    position: absolute;
+    top: 64px;
+    inset-inline: 96px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo { width: auto; height: 40px; flex: none; }
+  .top .label { font-size: 17px; }
+  html[lang="ar"] .top .label { font-size: 19px; font-weight: 700; }
+
+  .word {
+    position: absolute;
+    top: 140px;
+    inset-inline: 0;
+    text-align: center;
+    font-size: 188px;
+    white-space: nowrap;
+  }
+  /* The site's lockup for this project: «نشرتي» in gold before the name. */
+  .word .ar {
+    font-family: "Tajawal Wordmark", sans-serif;
+    font-weight: 800;
+    font-size: 0.58em;
+    color: var(--gold);
+    margin-right: 0.18em; /* the span is right-to-left: its end is its left */
+  }
+  /* Arabic: «نشرتي» alone, in the gold the site always gives it. */
+  html[lang="ar"] .word { font-family: "Tajawal Wordmark", sans-serif; font-weight: 800; font-size: 204px; line-height: 1.2; top: 148px; color: var(--gold); }
+  html[lang="ar"] .label { text-transform: none; }
+
+  .phones {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 600px, transparent 790px);
+            mask-image: linear-gradient(to bottom, #000 600px, transparent 790px);
+  }
+  .phone {
+    --w: 280px;
+    width: var(--w);
+    aspect-ratio: auto;
+    padding: calc(var(--w) * 0.034);
+    border-radius: calc(var(--w) * 0.16);
+  }
+  /* A strip of each screen's own top colour keeps its title clear of the corner. */
+  .phone .screen { height: auto; padding-top: calc(var(--w) * 0.045); border-radius: calc(var(--w) * 0.128); background: #fff; }
+  .phone .screen.is-dark { background: #0b1220; }
+  .phone .screen img { width: 100%; height: auto; }
+  .phone.front {
+    left: 500px; top: 262px; z-index: 2;
+    box-shadow: 0 0 0 1px #000, inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 -6px 44px rgb(0 0 0 / 0.55), 0 30px 60px rgb(0 0 0 / 0.5), 0 0 110px rgb(75 120 240 / 0.12);
+  }
+  .phone.side { --w: 248px; top: 392px; z-index: 1; filter: brightness(0.6) sepia(0.2) saturate(0.95); }
+  html[lang="ar"] .phone.front { top: 362px; }
+  html[lang="ar"] .phone.side { top: 444px; }
+  html[lang="ar"] .phones {
+    -webkit-mask-image: linear-gradient(to bottom, #000 630px, transparent 800px);
+            mask-image: linear-gradient(to bottom, #000 630px, transparent 800px);
+  }
+  .phone.start { inset-inline-start: 210px; }
+  .phone.end { inset-inline-end: 210px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <img class="logo" src="../../assets/nashrati/logo-dark.webp" alt="">
+      <p class="label" data-lang="en">Mobile &amp; AI · Team leader · 2026</p>
+      <p class="label" data-lang="ar">تطبيق جوال وذكاء اصطناعي · قائد الفريق · 2026</p>
+    </div>
+    <p class="label is-muted" data-lang="en">Flutter · Offline-first · Arabic + English</p>
+    <p class="label is-muted" data-lang="ar">Flutter · يعمل دون اتصال · عربي وإنجليزي</p>
+  </div>
+
+  <h1 class="display word">
+    <span data-lang="en"><span class="ar" lang="ar" dir="rtl">نشرتي</span>NASHRATI</span>
+    <span data-lang="ar">نشرتي</span>
+  </h1>
+
+  <div class="phones">
+    <div class="phone side start"><div class="screen">
+      <img data-lang="en" src="../../assets/nashrati/en/reports.webp" alt="">
+      <img data-lang="ar" src="../../assets/nashrati/ar/reports.webp" alt="">
+    </div></div>
+    <div class="phone side end"><div class="screen">
+      <img data-lang="en" src="../../assets/nashrati/en/draft.webp" alt="">
+      <img data-lang="ar" src="../../assets/nashrati/ar/draft.webp" alt="">
+    </div></div>
+    <div class="phone front"><div class="screen is-dark">
+      <img data-lang="en" src="../../assets/nashrati/en/record.webp" alt="">
+      <img data-lang="ar" src="../../assets/nashrati/ar/record.webp" alt="">
+    </div></div>
+  </div>
+</body>
+</html>

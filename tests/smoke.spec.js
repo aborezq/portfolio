@@ -59,16 +59,133 @@ test("theme toggle flips the theme and remembers it", async ({ page }) => {
   await expect(html).toHaveAttribute("data-theme", after);
 });
 
-for (const filter of ["all", "web", "ml", "java", "systems"]) {
-  test(`filter "${filter}" leaves at least one project visible`, async ({ page }) => {
-    await skipIntro(page);
-    await page.goto(SITE);
-    await page.click(`.filter-btn[data-filter="${filter}"]`);
+/* The Work section: a curve of project cards, each opening into the viewer. */
+const pad2 = (n) => String(n).padStart(2, "0");
 
-    expect(await page.locator(".project-card:not(.is-hidden)").count()).toBeGreaterThan(0);
-    await expect(page.locator("#projects-empty")).toBeHidden();
+test("the project curve turns with its buttons, the keyboard and a drag", async ({ page }) => {
+  await skipIntro(page);
+  await page.goto(SITE);
+  const works = page.locator("#works");
+  const now = page.locator("#works-now");
+  const current = page.locator(".work.is-current");
+  await works.scrollIntoViewIfNeeded();
+  await expect(works).toHaveClass(/is-on/);
+  const total = await page.locator("#projects-grid > .work").count();
+  await expect(page.locator("#works-total")).toHaveText(pad2(total));
+  await expect(now).toHaveText("01");
+
+  await page.click("#works-next");
+  await expect(now).toHaveText("02");
+  await expect(current).toHaveId("work-edawam");
+  await page.click("#works-prev");
+  await page.click("#works-prev");
+  // It goes round: before the first card comes the last.
+  await expect(now).toHaveText(pad2(total));
+
+  // The card in front is the curve's one stop in the tab order; the arrows turn it.
+  await page.locator(".work.is-current .work-open").focus();
+  await page.keyboard.press("Home");
+  await expect(now).toHaveText("01");
+  await page.keyboard.press("ArrowRight");
+  await expect(now).toHaveText("02");
+  await expect(page.locator(".work.is-current .work-open")).toBeFocused();
+
+  // Dragged leftwards by about a card, then let go after a pause: the next one.
+  await page.locator("#works-stage").evaluate((stage) => stage.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.waitForTimeout(500); // the turn above settles
+  const box = await page.locator("#works-stage").boundingBox();
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width * 0.75, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 12; i += 1) {
+    await page.mouse.move(box.x + box.width * (0.75 - i * 0.035), y);
+  }
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+  await expect(now).toHaveText("03");
+  await expect(page.locator("#viewer")).toBeHidden(); // a drag is not a click
+});
+
+test("a project opens in the viewer, steps to the next, and Back closes it", async ({ page }) => {
+  await skipIntro(page);
+  await page.goto(SITE);
+  const viewer = page.locator("#viewer");
+  const title = page.locator("#viewer-title");
+  const thumbs = page.locator("#viewer-thumbs .viewer-thumb");
+  await page.locator("#works").scrollIntoViewIfNeeded();
+
+  await page.locator("#work-nashrati .work-open").click();
+  await expect(viewer).toBeVisible();
+  await expect(viewer).not.toHaveClass(/is-animating/);
+  await expect(page).toHaveURL(/#work-nashrati$/);
+  await expect(title).toContainText("Nashrati");
+  await expect(title).toBeFocused();
+  // The card's cover, then each of the project's pictures.
+  const pictures = await page.locator("#work-nashrati .work-shots figure").count();
+  await expect(thumbs).toHaveCount(pictures + 1);
+  await thumbs.nth(2).click();
+  await expect(page.locator("#viewer-shot-num")).toHaveText(`03 / ${pad2(pictures + 1)}`);
+  await expect(thumbs.nth(2)).toHaveAttribute("aria-current", "true");
+
+  await page.click("#viewer-next");
+  await expect(page).toHaveURL(/#work-edawam$/);
+  await expect(title).toHaveText("eDawam");
+  await expect(page.locator("#viewer-now")).toHaveText("02");
+
+  // Back closes it, with the card it came from in front and focused, and the
+  // case study back inside that card.
+  await page.goBack();
+  await expect(viewer).toBeHidden();
+  await expect(page).not.toHaveURL(/#work-/);
+  await expect(page.locator(".work.is-current")).toHaveId("work-edawam");
+  await expect(page.locator("#work-edawam .work-open")).toBeFocused();
+  await expect(page.locator("#work-edawam .work-detail > .work-info")).toHaveCount(1);
+  // Forward opens the project it was showing.
+  await page.goForward();
+  await expect(viewer).toBeVisible();
+  await expect(title).toHaveText("eDawam");
+});
+
+test("a #work- address opens its project, and Escape closes it", async ({ page }) => {
+  await skipIntro(page);
+  await page.goto(`${SITE}#work-gaza-aid`);
+  const viewer = page.locator("#viewer");
+  await expect(viewer).toBeVisible();
+  await expect(page.locator("#viewer-title")).toContainText("Gaza Aid");
+  await expect(page.locator("#viewer-title")).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(page.locator(".work.is-current")).toHaveId("work-gaza-aid");
+  await expect(page).not.toHaveURL(/#work-/);
+});
+
+test("every project picture is on the server, in both languages, with alt text", async ({ page, request }) => {
+  await skipIntro(page);
+  await page.goto(SITE);
+  const covers = page.locator(".work-cover");
+  await expect(covers).toHaveCount(await page.locator("#projects-grid > .work").count());
+  for (const alt of await covers.evaluateAll((imgs) => imgs.map((img) => img.alt))) {
+    expect(alt.length).toBeGreaterThan(20);
+  }
+  const sources = await page.evaluate(() => {
+    const list = new Set();
+    document.querySelectorAll(".works img").forEach((img) => {
+      list.add(img.getAttribute("src"));
+      const pair = (img.dataset.i18nAttr || "")
+        .split(",")
+        .map((entry) => entry.split(":").map((part) => part.trim()))
+        .find(([attr]) => attr === "src");
+      if (pair) list.add(window.I18N.ar[pair[1]]);
+    });
+    return [...list];
   });
-}
+  expect(sources.length).toBeGreaterThan(15);
+  for (const src of sources) {
+    const response = await request.get(src);
+    expect(response.status(), src).toBe(200);
+  }
+});
 
 test("empty submit shows every field error and sends nothing", async ({ page }) => {
   await skipIntro(page);
@@ -176,13 +293,14 @@ test("the language switch turns the whole site Arabic and back", async ({ page }
   await skipIntro(page);
   await page.goto(SITE);
   const html = page.locator("html");
-  const shots = page.locator(".phone-screen img[data-shot]");
+  // The app screens in the case studies (not the language-free pictures).
+  const shots = page.locator('.work-shots img[data-i18n-attr*="src:"]');
   const aboutTitle = page.locator("#about .section-title");
   const toggle = page.locator("#lang-toggle");
 
   await expect(html).toHaveAttribute("lang", "en");
   await expect(toggle).toHaveText("العربية");
-  await expect(shots).toHaveCount(5);
+  expect(await shots.count()).toBeGreaterThanOrEqual(5);
 
   await toggle.click();
   await expect(html).toHaveAttribute("lang", "ar");
@@ -194,7 +312,7 @@ test("the language switch turns the whole site Arabic and back", async ({ page }
   // The app screens follow the site's language.
   await expect(shots.first()).toHaveAttribute("src", /\/ar\//);
   for (const src of await shots.evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")))) {
-    expect(src).toContain("/ar/");
+    expect(src).toMatch(/\/ar\/|-ar\.webp$/);
   }
   // Messages the script writes are translated too.
   await page.click("#cf-submit");
@@ -209,7 +327,7 @@ test("the language switch turns the whole site Arabic and back", async ({ page }
   await expect(html).toHaveAttribute("lang", "en");
   await expect(html).toHaveAttribute("dir", "ltr");
   await expect(aboutTitle).toHaveText(/Built under pressure/);
-  await expect(shots.last()).toHaveAttribute("src", /\/en\//);
+  await expect(shots.last()).toHaveAttribute("src", /\/en\/|-en\.webp$/);
   await expect(page).not.toHaveURL(/lang=/);
   expect(errors).toEqual([]);
 });
