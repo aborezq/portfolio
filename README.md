@@ -72,8 +72,8 @@ tests/            — Playwright smoke tests (dev only; the site never loads the
 - **Work** — nine projects on a curve of window-like cards, the one in front
   flat and the others turned in on the sides. Drag it or swipe it sideways,
   or use the arrows, the keyboard (← → Home End) or a trackpad. Opening the
-  card in front flies the camera into it: its picture grows past the screen
-  as lines rush by, into a full-screen viewer: a gallery of the project's
+  card in front flies the camera into it: the whole card grows past the
+  screen as lines rush by, into a full-screen viewer: a gallery of the project's
   pictures beside its case study, with the next and previous projects a click
   or a key away. Each project has its own address (`#work-edawam`), so it can
   be linked to, and Back closes the viewer. Without JavaScript the same cards

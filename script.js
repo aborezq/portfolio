@@ -1355,57 +1355,64 @@ if (viewer && workCount && typeof viewer.showModal === "function") {
   };
 
   // The layers of a transition, inside the dialog: the veil (the viewer's own
-  // ground) under its content, the card's picture over it, and over that the
-  // rush of lines.
-  const layers = (item, box) => {
+  // ground) under its content; over it a copy of the whole card, standing in
+  // for the card while it flies; and over that the rush of lines.
+  let standIn = null; // the card the copy stands in for, hidden meanwhile
+  const layers = (item) => {
     const fx = document.createElement("div");
     fx.className = "viewer-fx";
     fx.setAttribute("aria-hidden", "true");
     const veil = document.createElement("i");
     veil.className = "viewer-veil";
     fx.append(veil);
+    const card = item.li.querySelector(".work-card");
+    const box = card.getBoundingClientRect();
+    const size = { width: card.offsetWidth, height: card.offsetHeight };
+    const copy = card.cloneNode(true);
+    copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    copy.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+    copy.style.width = `${size.width}px`;
+    copy.style.height = `${size.height}px`;
+    copy.style.borderColor = getComputedStyle(card).borderColor;
     const portal = document.createElement("div");
     portal.className = "viewer-portal";
     portal.setAttribute("aria-hidden", "true");
-    const picture = new Image();
-    picture.alt = "";
-    picture.src = item.cover.currentSrc || item.cover.src;
-    portal.append(picture);
-    portal.style.left = `${box.left}px`;
-    portal.style.top = `${box.top}px`;
-    portal.style.width = `${box.width}px`;
-    portal.style.height = `${box.height}px`;
+    portal.inert = true;
+    portal.append(copy);
     const warp = document.createElement("canvas");
     warp.className = "viewer-warp";
     warp.setAttribute("aria-hidden", "true");
     viewer.prepend(fx);
     viewer.append(portal, warp);
-    return { veil, portal, warp };
+    card.classList.add("is-stand-in");
+    standIn = card;
+    return { veil, portal, copy, warp, box, size };
   };
-  const clearLayers = () => viewer.querySelectorAll(".viewer-fx, .viewer-portal, .viewer-warp").forEach((el) => el.remove());
+  const clearLayers = () => {
+    viewer.querySelectorAll(".viewer-fx, .viewer-portal, .viewer-warp").forEach((el) => el.remove());
+    standIn?.classList.remove("is-stand-in");
+    standIn = null;
+  };
   const settle = (animations) => Promise.all(animations.map((a) => a.finished.catch(() => {})));
 
-  // The card's picture grown until it covers the screen, in its own shape and
-  // centered: where it is when the camera is right in front of it. Set down
-  // on a card, it is that card's picture; carried on, it passes the camera.
-  const coverBox = (ratio) => {
+  // The copy of the card (at the card's own layout size) set down on the
+  // card, grown until it fills the screen, and carried on past the camera.
+  const onCard = (box, size) =>
+    `translate(${box.left.toFixed(1)}px, ${box.top.toFixed(1)}px) scale(${(box.width / size.width).toFixed(4)})`;
+  const filling = (size, more = 1) => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const width = w / h < ratio ? h * ratio : w;
-    const height = width / ratio;
-    return { left: (w - width) / 2, top: (h - height) / 2, width, height };
+    const scale = Math.max(w / size.width, h / size.height) * more;
+    return `translate(${((w - size.width * scale) / 2).toFixed(1)}px, ${((h - size.height * scale) / 2).toFixed(1)}px) scale(${scale.toFixed(4)})`;
   };
-  const onCard = (cover, card) =>
-    `translate(${(card.left - cover.left).toFixed(1)}px, ${(card.top - cover.top).toFixed(1)}px) scale(${(card.width / cover.width).toFixed(4)})`;
-  const cardRadius = (cover, card) => `${((12 * cover.width) / card.width).toFixed(1)}px`; // 12px on the card
-  const pastCamera = (cover, zoom) =>
-    `translate(${((window.innerWidth / 2 - cover.left) * (1 - zoom)).toFixed(1)}px, ${((window.innerHeight / 2 - cover.top) * (1 - zoom)).toFixed(1)}px) scale(${zoom})`;
+  const middleOf = (box) => ({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
 
   // The section the camera flies into, zoomed about the card.
   const scene = works.closest("section") || works;
-  const sceneOrigin = (card) => {
-    const box = scene.getBoundingClientRect();
-    return `${(card.left + card.width / 2 - box.left).toFixed(1)}px ${(card.top + card.height / 2 - box.top).toFixed(1)}px`;
+  const sceneOrigin = (box) => {
+    const at = scene.getBoundingClientRect();
+    const { x, y } = middleOf(box);
+    return `${(x - at.left).toFixed(1)}px ${(y - at.top).toFixed(1)}px`;
   };
 
   // The rush of lines as the camera flies in (or backs out): thin streaks
@@ -1469,23 +1476,29 @@ if (viewer && workCount && typeof viewer.showModal === "function") {
     return clock;
   };
 
-  // The way in: the camera flies into the card. Its picture grows to fill the
-  // screen and on past it, the page rushes by, and behind the picture is the
-  // viewer.
-  const enter = async (item, from) => {
+  // The way in: the camera flies into the card. The whole card grows until it
+  // fills the screen and on past it, the page rushes by, and behind the card
+  // is the viewer.
+  const enter = async (item) => {
     busy = true;
     const mine = visit;
     viewer.classList.add("is-animating");
-    const cover = coverBox(from.width / from.height || 1.6);
-    const { veil, portal, warp } = layers(item, cover);
-    const origin = sceneOrigin(from);
+    const { veil, portal, copy, warp, box, size } = layers(item);
+    const origin = sceneOrigin(box);
+    const IN = "cubic-bezier(0.6, 0, 0.15, 1)"; // gathers speed, then fills the screen
+    const THROUGH = "cubic-bezier(0.3, 0, 0.6, 1)";
     const run = [
       scene.animate({ transform: ["none", "scale(1.4)"], transformOrigin: [origin, origin], opacity: [1, 0] },
         { duration: 640, easing: "cubic-bezier(0.55, 0, 0.6, 1)", fill: "both" }),
       portal.animate([
-        { transform: onCard(cover, from), borderRadius: cardRadius(cover, from), opacity: 1, easing: "cubic-bezier(0.6, 0, 0.15, 1)" },
-        { transform: "none", borderRadius: "0px", opacity: 1, offset: 0.58, easing: "cubic-bezier(0.3, 0, 0.6, 1)" },
-        { transform: pastCamera(cover, 1.3), borderRadius: "0px", opacity: 0 },
+        { transform: onCard(box, size), opacity: 1, easing: IN },
+        { transform: filling(size), opacity: 1, offset: 0.58, easing: THROUGH },
+        { transform: filling(size, 1.35), opacity: 0 },
+      ], { duration: 1050, fill: "both" }),
+      copy.animate([
+        { borderRadius: "20px", easing: IN },
+        { borderRadius: "0px", offset: 0.58 },
+        { borderRadius: "0px" },
       ], { duration: 1050, fill: "both" }),
       veil.animate({ opacity: [0, 1] }, { duration: 200, delay: 460, fill: "both" }),
       bar.animate({ opacity: [0, 1], transform: ["translateY(-0.6rem)", "none"] },
@@ -1493,11 +1506,7 @@ if (viewer && workCount && typeof viewer.showModal === "function") {
       body.animate({ opacity: [0, 1], transform: ["scale(0.95)", "none"], transformOrigin: ["50% 0", "50% 0"] },
         { duration: 760, delay: 600, easing: EXPO, fill: "both" }),
     ];
-    const lines = rush(warp, {
-      from: { x: from.left + from.width / 2, y: from.top + from.height / 2 },
-      accent: item.accent,
-      duration: 950,
-    });
+    const lines = rush(warp, { from: middleOf(box), accent: item.accent, duration: 950 });
     if (lines) run.push(lines);
     await settle(run);
     if (mine !== visit) return; // closed on the way in; "close" tidied up
@@ -1507,14 +1516,12 @@ if (viewer && workCount && typeof viewer.showModal === "function") {
     busy = false;
   };
 
-  // The way out: the camera backs out through the picture, which shrinks
-  // into its card as the page comes back around it.
+  // The way out: the camera backs out through the card, which shrinks back
+  // into its place in the curve as the page comes back around it.
   const leave = async (item) => {
     busy = true;
-    const to = item.win.getBoundingClientRect();
-    const onScreen = to.width > 0 && to.bottom > 0 && to.top < window.innerHeight;
-    const cover = coverBox(to.width / to.height || 1.6);
-    const { veil, portal, warp } = layers(item, cover);
+    const { veil, portal, copy, warp, box, size } = layers(item);
+    const onScreen = box.width > 0 && box.bottom > 0 && box.top < window.innerHeight;
     viewer.classList.add("is-animating");
     const run = [
       bar.animate({ opacity: [1, 0] }, { duration: 180, easing: "ease-in", fill: "both" }),
@@ -1522,23 +1529,25 @@ if (viewer && workCount && typeof viewer.showModal === "function") {
         { duration: 240, easing: "ease-in", fill: "both" }),
     ];
     if (onScreen) {
-      const origin = sceneOrigin(to);
+      const origin = sceneOrigin(box);
+      const BACK = "cubic-bezier(0.2, 0, 0.3, 1)";
+      const HOME = "cubic-bezier(0.55, 0, 0.1, 1)"; // leaves the screen fast, settles in the curve
       run.push(
         portal.animate([
-          { transform: pastCamera(cover, 1.3), borderRadius: "0px", opacity: 0, easing: "cubic-bezier(0.2, 0, 0.3, 1)" },
-          { transform: "none", borderRadius: "0px", opacity: 1, offset: 0.3, easing: "cubic-bezier(0.55, 0, 0.1, 1)" },
-          { transform: onCard(cover, to), borderRadius: cardRadius(cover, to), opacity: 1 },
+          { transform: filling(size, 1.35), opacity: 0, easing: BACK },
+          { transform: filling(size), opacity: 1, offset: 0.3, easing: HOME },
+          { transform: onCard(box, size), opacity: 1 },
+        ], { duration: 880, fill: "both" }),
+        copy.animate([
+          { borderRadius: "0px" },
+          { borderRadius: "0px", offset: 0.3, easing: HOME },
+          { borderRadius: "20px" },
         ], { duration: 880, fill: "both" }),
         veil.animate({ opacity: [1, 1, 0, 0], offset: [0, 0.3, 0.34, 1] }, { duration: 880, fill: "both" }),
         scene.animate({ transform: ["scale(1.4)", "none"], transformOrigin: [origin, origin], opacity: [0, 1] },
           { duration: 580, delay: 300, easing: "cubic-bezier(0.2, 0, 0.1, 1)", fill: "both" }),
       );
-      const lines = rush(warp, {
-        from: { x: to.left + to.width / 2, y: to.top + to.height / 2 },
-        accent: item.accent,
-        duration: 880,
-        inward: true,
-      });
+      const lines = rush(warp, { from: middleOf(box), accent: item.accent, duration: 880, inward: true });
       if (lines) run.push(lines);
     } else {
       // Its card is off the screen: the viewer just fades off the page.
@@ -1611,7 +1620,7 @@ if (viewer && workCount && typeof viewer.showModal === "function") {
     }
     title.focus({ preventScroll: true });
     const onScreen = from.width > 0 && from.bottom > 0 && from.top < window.innerHeight;
-    if (animate && animated && onScreen) enter(item, from);
+    if (animate && animated && onScreen) enter(item);
   };
 
   // Closing ends in the dialog's "close" event, whatever closed it. Mid-way
