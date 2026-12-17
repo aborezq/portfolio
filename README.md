@@ -195,6 +195,10 @@ If the domain changes, update `CNAME`, the absolute URLs in `index.html`,
 `robots.txt`, and `sitemap.xml` together. Whenever the page's content changes,
 update `<lastmod>` in `sitemap.xml` to the date of that change.
 
+GitHub Pages lets browsers keep each file for 10 minutes, so `index.html` asks
+for `style.css?v=2`, `script.js?v=2`, and so on. Raise that number whenever
+`style.css` or a script changes, and a new page never runs on an old file.
+
 `index.html` carries a Content-Security-Policy that allows the one inline
 `<head>` script by its SHA-256 hash. After editing that script, recompute the
 hash (the smoke tests fail with a console error if it no longer matches):

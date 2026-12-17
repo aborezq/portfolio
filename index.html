@@ -101,7 +101,10 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css">
+  <!-- ?v= goes up whenever style.css or a script changes (the three scripts at
+       the end too): phones keep these files for 10 minutes, and a new page on
+       an old stylesheet comes out broken. -->
+  <link rel="stylesheet" href="style.css?v=2">
 
   <!-- Structured data for a name search. sameAs is the part that matters: it
        ties this page to the GitHub, LinkedIn and Google Developer Groups profiles
@@ -1483,8 +1486,8 @@
     </div>
   </dialog>
 
-  <script src="i18n.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="lab.js" defer></script>
+  <script src="i18n.js?v=2" defer></script>
+  <script src="script.js?v=2" defer></script>
+  <script src="lab.js?v=2" defer></script>
 </body>
 </html>

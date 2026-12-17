@@ -1699,7 +1699,7 @@ html:not(.js) .js-only { display: none !important; }
   height: 90%;
   aspect-ratio: 395 / 812;
   padding: 0.42rem;
-  border-radius: 1.9rem;
+  border-radius: 13.5% / 6.6%; /* in percent: a phone's corners at any size */
   background: linear-gradient(150deg, #34343a, #0c0c0e 38%, #1d1d21);
   box-shadow:
     0 0 0 1px #000,
@@ -1707,9 +1707,14 @@ html:not(.js) .js-only { display: none !important; }
     0 30px 60px rgb(0 0 0 / 0.5);
 }
 .viewer-frame.is-phone .viewer-device img {
-  border-radius: 1.5rem;
+  border-radius: 11% / 5.35%;
   object-position: top;
   background: #fff;
+}
+/* On a phone's own screen a 16:10 stage leaves the phone a sliver: there an
+   app screen gets a taller stage. */
+@media (max-width: 699px) {
+  .viewer-frame.is-phone { aspect-ratio: 4 / 5; max-height: 72vh; }
 }
 .viewer-caption {
   margin-top: 0.85rem;
