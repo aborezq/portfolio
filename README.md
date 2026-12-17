@@ -72,8 +72,8 @@ tests/            — Playwright smoke tests (dev only; the site never loads the
 - **Work** — nine projects on a curve of window-like cards, the one in front
   flat and the others turned in on the sides. Drag it or swipe it sideways,
   or use the arrows, the keyboard (← → Home End) or a trackpad. Opening the
-  card in front floods the screen with that project's color from the card and
-  flies its picture into a full-screen viewer: a gallery of the project's
+  card in front flies the camera into it: its picture grows past the screen
+  as lines rush by, into a full-screen viewer: a gallery of the project's
   pictures beside its case study, with the next and previous projects a click
   or a key away. Each project has its own address (`#work-edawam`), so it can
   be linked to, and Back closes the viewer. Without JavaScript the same cards
@@ -196,8 +196,9 @@ If the domain changes, update `CNAME`, the absolute URLs in `index.html`,
 update `<lastmod>` in `sitemap.xml` to the date of that change.
 
 GitHub Pages lets browsers keep each file for 10 minutes, so `index.html` asks
-for `style.css?v=2`, `script.js?v=2`, and so on. Raise that number whenever
-`style.css` or a script changes, and a new page never runs on an old file.
+for its stylesheet and scripts with a version number (`style.css?v=…`). Raise
+that number whenever `style.css` or a script changes, and a new page never runs
+on an old file.
 
 `index.html` carries a Content-Security-Policy that allows the one inline
 `<head>` script by its SHA-256 hash. After editing that script, recompute the

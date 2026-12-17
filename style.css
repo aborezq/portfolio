@@ -1534,6 +1534,7 @@ html:not(.js) .js-only { display: none !important; }
 }
 .feature-stats > div:nth-child(odd) { padding-inline-end: 1rem; }
 .feature-stats > div:nth-child(even) { padding-inline-start: 1.25rem; border-inline-start: 1px solid var(--border); }
+.feature-stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; } /* an odd one out takes the row */
 .feature-stats dt {
   font-size: 0.7rem;
   font-weight: 700;
@@ -1578,8 +1579,8 @@ html:not(.js) .js-only { display: none !important; }
 }
 .viewer[open] { display: flex; flex-direction: column; }
 .viewer::backdrop { background: transparent; }
-/* While the card opens into it, the page shows through until the color has
-   washed over it (the layers below are script.js's). */
+/* While the card opens into it, the page shows through until the card's
+   picture fills the screen (the layers below are script.js's). */
 .viewer.is-animating { background: transparent; }
 
 .viewer-bar {
@@ -1793,9 +1794,10 @@ html:not(.js) .js-only { display: none !important; }
 .viewer .project-case-details { grid-template-columns: 1fr; }
 .viewer .project-case-details dd { font-size: 0.98rem; }
 
-/* The layers of the way in: the project's color washes over the page from
-   the card, the page's own ground settles over it, and the card's picture
-   flies into the gallery (script.js). */
+/* The layers of the way in (script.js): the card's picture grows past the
+   screen as the camera flies into it, lines rush by over it, and the
+   viewer's own ground (the veil) is there behind it. The wash is the breath
+   of color between two projects. */
 .viewer-fx { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 .viewer-fx i { position: absolute; inset: 0; }
 .viewer-wash {
@@ -1816,6 +1818,7 @@ html:not(.js) .js-only { display: none !important; }
   pointer-events: none;
 }
 .viewer-portal img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.viewer-warp { position: fixed; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; }
 
 /* ==========================================================================
    7. Lab — k-nearest neighbours, raw vs standardized (lab.js)
