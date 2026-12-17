@@ -104,7 +104,7 @@
   <!-- ?v= goes up whenever style.css or a script changes (the three scripts at
        the end too): phones keep these files for 10 minutes, and a new page on
        an old stylesheet comes out broken. -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 
   <!-- Structured data for a name search. sameAs is the part that matters: it
        ties this page to the GitHub, LinkedIn and Google Developer Groups profiles
@@ -592,6 +592,15 @@
                       <a href="https://t.me/SolarPowerGazaBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot: Solar Power" data-i18n-attr="aria-label:aria.spBot" data-i18n="link.bot">Telegram bot ↗</a>
                     </div>
                   </div>
+                  <!-- The bot on Telegram, with notes on what its messages do: one
+                       picture for both languages. -->
+                  <ul class="work-shots" data-frame="page">
+                    <li><figure>
+                      <img src="assets/solar-power/bot.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                           alt="The Solar Power bot on Telegram, in Arabic, with notes on four of its messages: the 7:30 PM check-in on when the battery filled, the hour-by-hour forecast in watts, the /tomorrow plan with a warning that the battery won't fill, and the optional inverter reading." data-i18n-attr="alt:psp.botAlt">
+                      <figcaption data-i18n="psp.botT">The Telegram bot</figcaption>
+                    </figure></li>
+                  </ul>
                 </div>
               </li>
 
@@ -599,8 +608,8 @@
                 <div class="work-card">
                   <p class="work-top"><span class="work-num">05</span><span class="work-kicker" data-i18n="pmw.kicker">Automation</span></p>
                   <div class="work-window">
-                    <img class="work-cover" src="assets/covers/moodle-watcher.webp" width="1280" height="800" loading="lazy" decoding="async"
-                         alt="Moodle Watcher, drawn as a gold scan line passing a new row in a column of courses, then circling the first 20 minutes of a clock around a paper plane for Telegram, under a calendar with one day ticked." data-caption="Cover"
+                    <img class="work-cover" src="assets/moodle-watcher/cover.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                         alt="Moodle Watcher: new files, assignments, and deadlines from the university Moodle, sent straight to Telegram, for free and with no computer left on. Beside it, the bot's reply to /latest: this week's items in Arabic, each with its course and date." data-caption="Cover"
                          data-i18n-attr="alt:pmw.coverAlt,data-caption:work.coverCap">
                   </div>
                   <h3 class="work-title"><a class="work-open" href="#work-moodle-watcher"><span class="work-name">Moodle Watcher</span></a></h3>
@@ -1485,8 +1494,8 @@
     </div>
   </dialog>
 
-  <script src="i18n.js?v=4" defer></script>
-  <script src="script.js?v=4" defer></script>
-  <script src="lab.js?v=4" defer></script>
+  <script src="i18n.js?v=5" defer></script>
+  <script src="script.js?v=5" defer></script>
+  <script src="lab.js?v=5" defer></script>
 </body>
 </html>

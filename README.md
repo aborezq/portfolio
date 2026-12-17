@@ -29,11 +29,13 @@ assets/
                     of the app, in English and Arabic (see below)
   socialty/       — the Socialty website's first screen, in English and Arabic
   solar-power/    — the Solar Power website's first screen, in English and Arabic
-                    (site-en/site-ar.webp; i18n.js swaps them with the language)
+                    (site-en/site-ar.webp; i18n.js swaps them with the language),
+                    and the bot on Telegram with notes on its messages (bot.webp)
+  moodle-watcher/ — the Moodle Watcher card's cover: what it does, beside the
+                    bot's reply to /latest
   gaza-aid/       — the Gaza Aid Portal's pages, in English and Arabic
-  covers/         — covers for the projects with nothing to photograph (Moodle
-                    Watcher, churn, pattern recognition, the survey), built
-                    from _src/covers/
+  covers/         — covers for the projects with nothing to photograph (churn,
+                    pattern recognition, the survey), built from _src/covers/
   certs/          — one image per certificate, for the viewer and the hover preview
   fonts/          — Anton, Inter, Instrument Serif; for Arabic, Tajawal, Noto Kufi
                     Arabic and Aref Ruqaa; LICENSE.txt

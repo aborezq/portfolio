@@ -1232,7 +1232,8 @@ html:not(.js) .js-only { display: none !important; }
   border-radius: 1.2rem;
   background: #fff;
 }
-/* Pages of a website rather than phone screens. */
+/* Wide pictures (a website's pages, a bot's chat with notes) rather than
+   phone screens. */
 .work-shots[data-frame="page"] li { width: min(18rem, 72vw); }
 .work-shots[data-frame="page"] img {
   aspect-ratio: 16 / 10;
